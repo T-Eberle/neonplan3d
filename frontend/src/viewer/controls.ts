@@ -35,6 +35,8 @@ export interface ControlEvents {
 }
 
 const HOLD_MS = 500;
+/** How far a finger on a label, a pin or a glass card travels before it turns the house instead (px, #1248). */
+const GUEST_DRAG = 8;
 /**
  * A move or wheel event this old when it is handled waited out a freeze (building the house just after
  * opening, a slow tablet): it is dropped, not replayed – replayed, the view caught up seconds later and landed
@@ -52,6 +54,23 @@ const MIN_PHI = 0.12;
 const MAX_PHI = 1.35;
 
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+/**
+ * Whether a pointer that went down along this event path belongs to something used with a pointer of its own – a
+ * field, a slider, a list that scrolls – rather than turning the house. The path is followed up to the picture's
+ * host and crosses shadow roots: the event's target alone is only the outermost component there, so a cover's
+ * slider in the room panel turned the house while it was moved (#1405).
+ */
+export function ownUse(path: readonly EventTarget[], host: EventTarget, scrolls: (n: HTMLElement) => boolean): boolean {
+  for (const n of path) {
+    if (n === host) return false;
+    const el = n as HTMLElement;
+    if (typeof el.tagName !== "string") continue;
+    if (/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) || el.getAttribute?.("role") === "slider") return true;
+    if (el.scrollHeight > el.clientHeight + 1 && scrolls(el)) return true;
+  }
+  return false;
+}
 
 export class OrbitControls {
   view: OrbitView = { target: new Vector3(), radius: 16, theta: -0.6, phi: 0.85 };
@@ -85,7 +104,7 @@ export class OrbitControls {
   private readonly listeners: [string, EventListener][] = [];
   private readonly guestListeners: [EventTarget, string, EventListener][] = [];
   /** Fingers down on an element over the picture (see watchGuests), and when one of them last zoomed. */
-  private guests = new Map<number, { x: number; y: number }>();
+  private guests = new Map<number, { x: number; y: number; x0: number; y0: number; type: string; button: number }>();
   private guestPinchAt = -1e9;
 
   constructor(el: HTMLElement, camera: PerspectiveCamera, events: ControlEvents) {
@@ -118,22 +137,27 @@ export class OrbitControls {
       target.addEventListener(type, fn as EventListener, true);
       this.guestListeners.push([target, type, fn as EventListener]);
     };
+    const scrolls = (n: HTMLElement) => /auto|scroll/.test(getComputedStyle(n).overflowY);
+    const owned = (e: Event) => ownUse(e.composedPath?.() ?? [e.target as EventTarget], host, scrolls);
     add(host, "pointerdown", (e) => {
-      if (e.pointerType !== "touch" || e.target === this.el || this.grabbing || this.swiping) return;
-      // not on what is used with a finger of its own: a field, a slider, a list that scrolls
-      for (let n = e.target as HTMLElement | null; n && n !== host; n = n.parentElement) {
-        if (/^(INPUT|SELECT|TEXTAREA)$/.test(n.tagName)) return;
-        if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return;
-      }
-      this.guests.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if ((e.pointerType !== "touch" && e.pointerType !== "mouse") || e.target === this.el || this.grabbing || this.swiping) return;
+      if (owned(e)) return;
+      this.guests.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, type: e.pointerType, button: e.button });
       this.joinGuests();
     });
+    // the wheel over a pin, a name or a glass card zooms the house: it never reached the picture, so zooming stopped
+    // wherever the pointer happened to rest (#1271)
+    add(host, "wheel", ((e: WheelEvent) => {
+      if (e.target === this.el || this.grabbing || this.swiping || owned(e)) return;
+      this.onWheel(e);
+    }) as unknown as (e: PointerEvent) => void);
     add(window, "pointermove", (e) => {
       const g = this.guests.get(e.pointerId);
       if (!g) return;
       g.x = e.clientX;
       g.y = e.clientY;
       if (this.pointers.has(e.pointerId)) this.onMove(e);
+      else this.dragGuest(e, g);
     });
     const up = (e: PointerEvent) => {
       if (!this.guests.delete(e.pointerId) || !this.pointers.delete(e.pointerId)) return;
@@ -149,6 +173,27 @@ export class OrbitControls {
       e.stopPropagation();
       e.preventDefault();
     }) as unknown as (e: PointerEvent) => void);
+  }
+
+  /**
+   * One finger that began on a label, a pin or a glass card and then travels: it turns the house, like a finger on
+   * free picture. Such a drag belonged to nobody before, and on a phone the browser took it for its own "back" swipe
+   * – a small sideways move over a pin and the dashboard was back instead of the house turning (#1248). The
+   * element's own click is left out once the finger has travelled.
+   */
+  private dragGuest(e: PointerEvent, g: { x0: number; y0: number; type: string; button: number }): void {
+    if (this.grabbing || this.swiping || this.pointers.size || this.guests.size !== 1) return;
+    // the mouse only drags while a button is held; a finger is always down
+    if (g.type === "mouse" && e.buttons === 0) return;
+    if (Math.hypot(e.clientX - g.x0, e.clientY - g.y0) < GUEST_DRAG) return;
+    this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, button: g.button, type: g.type });
+    this.flight = null;
+    this.velocity = { theta: 0, phi: 0 };
+    clearTimeout(this.holdTimer);
+    this.held = false;
+    this.down = null;
+    this.guestPinchAt = performance.now();
+    this.events.change();
   }
 
   /** Two fingers down, at least one of them a guest: the guests join the pinch. */

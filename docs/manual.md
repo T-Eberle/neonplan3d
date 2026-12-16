@@ -158,6 +158,7 @@ A selected room shows on the right:
 - **Name** and **Area**: The link to a Home Assistant area matters most. Through it NeonPlan 3D finds the room's lights, covers, sensors and scenes.
 - **Move the name (since 3.2):** a small handle ✥ stands left of the selected room's name in the plan. Drag it and the name stands elsewhere – in the plan and in 3D, e.g. where the names of many small rooms cover each other. It moves along when you move the room. A double tap on the handle or **Name back to the middle of the room** puts it back. How big the names are in 3D is set under **⚙ Settings → House → Size of the room names in 3D** (50–200 %).
 - **Floor**: wood, oak, tiles, carpet, stone or concrete show as a subtle pattern in 3D.
+- **Floor colour** (new): colours the room's floor in the homely styles, with the material's pattern still showing underneath – dark tiles, grey laminate, a blue carpet. ↺ goes back to the material's own colour. In the neon look the floor stays neon.
 - **View as this room's start**: turn on **3D beside**, turn and zoom the room the way it should show, then tap the button. When you tap the room in 3D later, the camera flies right there – angle, zoom and framing. ↺ removes it, and the room is shown from above again.
 - The room's **ID** for the card option `room:` (a tap copies it).
 - **Ceiling height**: empty = the floor's room height. With a height of its own the room's walls end there (unless a neighbouring room is taller), and ceiling lamps hang from that ceiling – e.g. 2.5 m in a living room beside a 5 m garage on the same floor.
@@ -295,9 +296,9 @@ The **Worktop** (Kitchen) is a free top without a base, for gaps in the kitchen 
 **Placing and editing:**
 
 - Tap a room, then pick an entry. The item appears in the room.
-- **Drag** to move it. Near a wall it turns its back to the wall and sits flush. **Alt** moves freely.
+- **Drag** to move it. Near a wall it turns its back to the wall and sits flush. When a side comes within a few centimetres of a neighbouring piece, it snaps there too: flush beside it, without a gap or an overlap, or in line with it (for pieces standing square to the plan). **Alt** moves freely.
 - The **handle in front of the item** turns it in 15° steps, the **corners** resize it. Pack furniture from the October 2026 packs onwards keeps what is fixed while you resize: legs, arms, plates and handles stay as thick as they are, the seat and the body grow – a sofa stretched to 3 m still has 20 cm arms, a taller one a taller back.
-- On the right you set width, depth, height, rotation and **Height above the floor**. **Mirror** swaps left and right – the L-sofa the other way round, the cabinet with its door on the other side; the item is in the right-click menu and in the furnish bar of the 3D view as well. That is how a network cabinet or a shelf hangs on the wall, or a dryer stands on the washing machine. It always counts from the floor: a wall cabinet sits at 1.45 m by default, a wall TV is centred at 1.3 m; you can set both higher or lower. **Automatic height** resets it. Outside the rooms the height may go below 0 (down to −5 m): outdoor steps down to a sunken terrace or a light well.
+- On the right you set width, depth, height, rotation and **Height above the floor**. For a piece taller than the cut height the tick **Keep whole in the cut view** appears: it is then not cut off with the walls in the cut view – a tall wardrobe or a stair stays whole. **Mirror** swaps left and right – the L-sofa the other way round, the cabinet with its door on the other side; the item is in the right-click menu and in the furnish bar of the 3D view as well. That is how a network cabinet or a shelf hangs on the wall, or a dryer stands on the washing machine. It always counts from the floor: a wall cabinet sits at 1.45 m by default, a wall TV is centred at 1.3 m; you can set both higher or lower. **Automatic height** resets it. Outside the rooms the height may go below 0 (down to −5 m): outdoor steps down to a sunken terrace or a light well.
 - **Wall view:** **Wall view** at the top of the toolbar, then click into a room (near a wall opens exactly that wall) – or **▦ See this room's walls from the front** in the room form, **▦ Wall view** in the furniture form and the right-click menu, **▦** beside each wall under *Wall heights* – shows the wall from the front – with its doors and windows and everything standing or hanging on it, as a real front view of the furniture: cabinets, shelves, wall cabinets, TVs, wall lights. Drag a piece along the wall there and, when it hangs, up or down; dimension lines show the distance to the wall's ends and to the floor, and edges snap to the wall's ends, doors, windows and other furniture (**Alt** drags freely). Arrow keys move by 1 cm, with **Shift** by 10 cm; below, **Distance from the left** and **Height above the floor** can be typed in. The arrows **‹** and **›** at the left and right (and **←** **→** when no piece is chosen) turn you to the wall joining on that side – once round the room. A double click opens the piece in the plan. At the top right you switch between **3D in the room** and **Wall from the front**: in 3D you stand in the middle of the room at eye height looking at the wall – with everything in the room, the table in front of the corner bench too. Tap a piece to choose it, drag to move it on the floor, the round **↕** handle above the chosen piece lifts or lowers it (with its height shown), the mouse wheel or two fingers walk closer or back, the middle or right mouse button (two fingers on a tablet) looks around – so the left button is kept for the furniture; below, **Distance from the left**, **Distance from the wall** and **Height above the floor** can be typed in, with **↺ 45°** / **↻ 45°** and the **Rotation** in degrees – turned at a wall, the piece moves back into the room by itself. A fixed piece shows **🔒 Release** at the bottom: release it first, then it can be dragged. **Wall from the front** is the flat view for lining things up on the wall to the centimetre. Zoom there with the mouse wheel (towards the pointer), two fingers on a tablet or **＋** / **−** at the bottom right; **⤢** shows the whole wall again, and while zoomed the arrows beside them move the view. With **Energie Pro**, a side bar on the left puts the meter, inverter, home battery and wallbox straight onto the wall shown.
 
 ![Wall view: 3D in the room and wall from the front](images/wall-view.jpg)
@@ -398,7 +399,7 @@ Place cameras like any device. Then:
 
 - **Mount:** wall, looking along its rotation, or ceiling as a dome that sees all round.
 - In the plan a **wedge** shows where the camera looks. The **handle at its tip** turns the camera and sets its reach at the same time.
-- **Show the field of view in 3D** can be switched off per camera. In 3D the wedge ends at the first wall: an indoor camera does not see through the wall into the next room.
+- **Show the field of view in 3D** can be switched off per camera. In 3D the wedge ends at the first wall: an indoor camera does not see through the wall into the next room. At the **Tablet** quality level, which NeonPlan picks by itself on slow devices, the 3D view draws no fields of view; with **High** (⚙ → Quality) they show again.
 - **Field of view (°)**, **Reach (m)** and **Tilt down (°)** can be typed in as numbers.
 
 In 3D the camera hangs as a small model on the wall or ceiling, its field of view lies on the floor as a wedge. When a motion or presence sensor of the camera reports motion, the wedge turns red.
@@ -449,6 +450,8 @@ With **Outside → Outdoor** you draw lawn, terrace, path, driveway, flower bed,
 - At the top of the 3D half you switch between **Tall walls** and **Cut**. Beside them sits **Effects**: off = no weather, no sun, no pets and no ghost in the 3D half, a quiet pane for drawing. **Names** (since 3.2) hides the room names in the 3D half where many rooms make them crowd the view. The device remembers both switches; the 3D view itself is not affected.
 - You can also tap and drag an item or device in the 3D half. A bar with width, depth, height, height above the floor, rotation and delete appears at the bottom.
 - Without the pin, the sidebar folds away beside the 3D view as soon as you tap something there, and opens over the 3D half; **‹** at the right edge brings it back. With **📌 Pinned** it stays beside it and only folds with **Collapse**.
+
+**3D in its own window (new in 4.2):** With two screens, **3D in its own window** (in the same place as **3D beside**) opens the 3D view in a browser window of its own. Drag it to the second screen and tap **Full screen** at the bottom right. The window shows only the house, without Home Assistant's sidebar; next to the button you switch between **Tall walls** and **Cut**. The editor then has its whole width for the plan, and every change shows in the 3D window at once, even before you save. What you choose in the plan is marked there; the camera stays where you turned it. Items and devices can be tapped and dragged in the 3D window too. When you close the editor, the window stays with the last state. If the browser blocks the window, allow pop-ups for Home Assistant.
 
 ### 4.19 Roof
 
@@ -573,7 +576,7 @@ One installation can hold several floor plans: the house, the garage, the garden
 - **Manage:** in the same list you rename a plan, choose an icon (🏠 🏡 🏢 🏖️ …), sort with ↑ ↓ and open it with **Open**. 🗑 moves a floor plan to the **bin**: it can be restored for 30 days, only then is it deleted. The first floor plan cannot be deleted. Each floor plan shows its id for the dashboard card.
 - **All floor plans:** in the picker, **▦ All floor plans** shows a tile per floor plan with the lights that are on, open windows and doors, the temperature and warnings. A tap opens it.
 - **Warnings from everywhere:** if the water sensor in the garden house goes off while the house is open, "Garden house: Workshop · Water …" shows at the top with **Show**, which jumps straight into the room. The picker's button shows the number of warnings.
-- **The property:** under ⚙ → 🏘 Floor plans → **Property** you place the other buildings beside the house: tick one, drag it to its place in the view from above (0.5 m grid), turn it in 15° steps with ↺ ↻ or by **90°**. Unticked, a floor plan is somewhere else, like the holiday flat. **🏘 Property** in the picker then shows every building together in 3D, with lights, devices and warnings. A tap on a room of another building opens its floor plan in that room. The property view is for looking and switching; each floor plan is edited on its own. Every building brings its own roof.
+- **The property:** under ⚙ → 🏘 Floor plans → **Property** you place the other buildings beside the house: tick one, drag it to its place in the view from above (0.5 m grid), turn it in 15° steps with ↺ ↻ or by **90°**. Unticked, a floor plan is somewhere else, like the holiday flat. **🏘 Property** in the picker then shows every building together in 3D, with lights, devices and warnings. A tap on a room of another building opens its floor plan in that room. The property view is for looking and switching; each floor plan is edited on its own. Every building brings its own roof. The panel remembers on each device what was shown last, the property too (since 4.2). In the phone view you choose floor plans and the property under **More**.
 - **Live Presence** works with one floor plan. Which one, you choose at the bottom of the list.
 - **Announcements** find rooms in every floor plan. Without a room they go to the floor plans on the property; with **Floor plan** (`plan:`) to one only.
 
@@ -594,9 +597,10 @@ Under **⚙ Settings → 🗺 Surroundings** NeonPlan brings in your house's nei
 - If it does not fit quite, turn the map under **Align** in steps of 90° or 1° and move it by 50 cm with the arrows. The house stays where it is, the map turns around it. Your house is then the map's house under your plan; if NeonPlan took a neighbour's house for yours (your location lies on no house of the map), it shows again as soon as you move the map off it. **Align again** places it automatically once more.
 - **The neighbours' houses cast their shadows** into your garden while **Sun arc and house shadow** is on (see 5.7), in the **All floors** view and not at the **Tablet** level.
 - **Show in 3D** hides and shows the surroundings, **Remove** deletes them from the plan. Room cards show only their rooms, without surroundings.
-- Under **Show and hide houses** a small map shows your house and the houses around it. Tap a house to hide it or show it again (dashed yellow = hidden). Map buildings standing mostly on what you drew yourself are hidden by NeonPlan itself: on your rooms (on a floor of its own for the garden too), under your roof sections (a carport, a garden house) or on a pergola – such as a garage the map keeps as a building of its own. Since 3.3.1 the plan shows the map on every floor at the ground floor's level.
+- Under **Show and hide houses** a small map shows your house and the houses around it. Tap a house to hide it or show it again (dashed yellow = hidden). Map buildings standing mostly on what you drew yourself are hidden by NeonPlan itself: on your rooms (on a floor of its own for the garden too), under your roof sections (a carport, a garden house) or on a pergola – such as a garage the map keeps as a building of its own. **Terraced house:** the map often keeps the whole row as one building; NeonPlan then takes it for your house and hides it. Tap it in the small map – since 4.0.2 the neighbours' houses then stand to the left and right of yours, and your own stays free. Since 3.3.1 the plan shows the map on every floor at the ground floor's level.
 - **Neighbours' houses as outlines only** shows the neighbours' houses flat as an outline on the ground instead of as blocks; they then cast no shadows.
 - **Neighbours' houses with a gable roof** gives the neighbours' houses a simple roof with the ridge along their longer side instead of a flat top. The map's height is then the ridge. Halls, blocks of flats and winding buildings stay blocks. The map only knows outline and height, not what the roof really looks like.
+- **The ground between streets and lawns** (since 4.0.2): in the homely styles a plain ground lies under the whole map, so no sky shows through where the map knows no area. It leaves out what your plan draws below the ground – a pool, a lowered drive, a cut-out patch, the floors below. The neon looks keep their grid.
 - **Height of the surroundings (m)** moves the whole map up (+) or down (−) – for a street that lies higher or lower than the ground floor (a slope, a sloping drive). Default 0.
 
 Bottom right in the 3D view it says "© OpenStreetMap": the map data comes from the OpenStreetMap contributors under the Open Database Licence.
@@ -843,7 +847,7 @@ data:
 
 **"there" – the room you tapped.** With a room open in the 3D view, "there" means that room: on the kitchen tablet tap into the living room, then "turn off the lights there" or "TV there off". "here" stays the tablet's room.
 
-**Vacuum and "everything off" per room.** In the editor every room has the field **Cleaning (robot vacuum)**: the script or button that sends your robot to this room (the room cleaning of your robot's integration, e.g. a script with the room segments). The room panel then shows **🧹 Vacuum**, and by voice "vacuum here", "vacuum the kitchen" or "vacuum there" work. **⏻ Everything off** in the room panel and by voice ("everything off", "turn everything off there", "everything off in the kitchen") switches off the room's lights and fans, turns off the TV and pauses playing speakers. Plain switched sockets only when a lamp hangs on them in the plan, so the fridge never goes off.
+**Vacuum and "everything off" per room.** In the editor every room has the field **Cleaning (robot vacuum)**: the script or button that sends your robot to this room (the room cleaning of your robot's integration, e.g. a script with the room segments). Since 4.2 the robot itself works too when it cleans by Home Assistant area (its rooms are mapped to areas in Home Assistant): it then cleans the room's area. When a robot is mapped to the area and the field is still empty, the editor suggests it with a button; it never changes a choice already made. The room panel then shows **🧹 Vacuum**, and by voice "vacuum here", "vacuum the kitchen" or "vacuum there" work. **⏻ Everything off** in the room panel and by voice ("everything off", "turn everything off there", "everything off in the kitchen") switches off the room's lights and fans, turns off the TV and pauses playing speakers. Plain switched sockets only when a lamp hangs on them in the plan, so the fridge never goes off.
 
 **Testing:** in the **🎙️ Voice control** section, **🎙️ Test the microphone** starts a probe. It checks https, the microphone, the level and Assist one after the other. It also shows which room a spoken sentence would open, and switches nothing while doing so. Wherever there is a ✖, the fix stands next to it.
 
@@ -949,9 +953,9 @@ You can reuse the ESP32 afterwards, best as an ESPHome Bluetooth proxy – it th
 | **Designed** | Synthwave, Architect's model, Pastel, Warm / Wood & paper |
 | **Own styles** | What you made yourself (below) |
 
-Lights, open windows and active devices keep their signal colour in every style, so you see at a glance what is going on. Only the homely styles show wall colours and the facade (see [4.4](#44-walls)).
+Lights, open windows and active devices keep their signal colour in every style, so you see at a glance what is going on. Only the homely styles show wall colours, floor colours, the facade and the roof colour (see [4.4](#44-walls)).
 
-**The styles in the editor.** **⚙ Settings → 🎨 Styles** shows the house large in the style chosen, with every style as a tile below. **Show in "3D beside"** takes it into the 3D view next to the plan; there is also a style list next to **Effects** for that. **Facade** sets the colour of the outer walls in the homely styles.
+**The styles in the editor.** **⚙ Settings → 🎨 Styles** shows the house large in the style chosen, with every style as a tile below. **Show in "3D beside"** takes it into the 3D view next to the plan; there is also a style list next to **Effects** for that. **Facade** sets the colour of the outer walls and gables in the homely styles, **Roof** the colour of the roof (new; without a colour of its own it stays slate grey).
 
 **Own styles.** **＋ Make an own style from it** copies any style with all its settings: name, **Real materials** or a colour palette of your own (lines, dark and light surfaces, amount of colour, base brightness, contrast), **Dark style – lines glow**, **Evening mood**, **Floor texture**, **Light by direction**, **Room corners**, **Contact shadows under furniture**, **Active devices in colour** and the background at the top and bottom. You see every change right away in the large picture. Own styles then appear in every style list (view, card, templates) and answer to their name in voice control.
 
@@ -1386,6 +1390,8 @@ The middle row of tiles shows the Pro add-ons. Active ones carry a ✓, locked o
 
 **Fits your home** (new in 3.4): add-ons that fit your Home Assistant come first with a small sign – Camera Cockpit with cameras ("📷 3"), Energy Pro with a solar or grid sensor, Sound & Cinema with media players, Car Pro with a wallbox or a parking spot, Weather Outside with a weather entity, Household Pro with waste collection sensors. Only your browser checks this; nothing is sent.
 
+**Try all extensions for 7 days** (new in 4.1): with a customer account (shop connection) the top of the page offers **"Try all extensions free for 7 days"** – also when you have bought something already. **Start the trial** installs every Pro add-on and module you do not have yet for 7 days; what you bought is not touched; as always, modules only run once you have approved them under **Modules**. The furniture workshop's kits come as a preview only (build and look, no saving or placing), furniture packs are not included. No payment details are needed and nothing is charged: after 7 days the trial extensions go away by themselves, your settings and everything in the plan stay. During the trial the page shows the days left and a **Trial** badge on every extension that came with it; two days before the end and after the end a short note shows once. The trial is available once per account and per installation. Tapping a locked Pro feature offers the trial first. The card appears with the shop's answer – right away with **Check now** next to your key; without a connected key the trial is not shown (the box *Free customer account* points to it).
+
 **Without a licence key** the page shows at the top what a **free customer account** brings (the fun packs, the free modules and, with the newsletter, four taster packs), with a button to create one. You don't have to buy anything.
 
 ### 7.3 Furniture packs
@@ -1471,7 +1477,84 @@ Modules today:
 |---|---|---|
 | **The house answers** | answers spoken questions – "What is open?", "What is the weather like?", "Good morning" … (5.10) | free |
 | **Announcements** (from NeonPlan 2.0.7) | Tap a room, **📢 Announcement**, tap "Dinner is ready!" – and the speaker in that room says it. Ready sentences (in ⚙ Settings → Announcements: ✕ takes one out, your own are added below, "Bring back the ready sentences" restores them), your own words, or spoken into the 🎙 microphone (needs HTTPS and a voice pipeline with speech-to-text, like the voice control). From the central menu to **all rooms**, to **one floor** or only **where someone is** (locating, presence and motion sensors). In the room's form (editor) every room has a **🌙 quiet time** (a kids' room from 8 pm until 7 am, for example): announcements to several rooms then leave it out, an announcement to this room alone still goes out. There are also **the room's own sentences**, shown first in that room. Words you typed lately come back as **↻** to send again. Which speaker talks: the one chosen in the room's form under **📢 Announcements through**, else a speaker placed in the room on the plan – only when none is placed there, one of the room's area (never a TV or an unreachable device on its own), else the default speaker from ⚙ Settings. An **outdoor area with a Home Assistant area** (a terrace, say) counts as a room since 2.0.11: its speaker gets announcements and its 📢 button. One speaker talks per room – with two in a room, choose which one in the room's form. Echos (Alexa Media Player, or since 2.0.11 Home Assistant's own **Alexa Devices** integration) and voice satellites like the Home Assistant Voice PE make a real announcement with a chime; other speakers talk through Home Assistant's text-to-speech (TTS), with chime_tts with a chime too; speakers that can announce (Sonos, for example) lower their music for it and play on after. The volume stays as it is. The speaker lights up in the plan for a moment, and in the 3D view **🔊** over it shows where it is talking. With **Also show 📢 right in the room** (⚙ Settings → Announcements) a 📢 button floats over every room's speaker in the floor's 3D view – a tap opens the sentences at once. **From automations** (from NeonPlan 2.0.9): the action **NeonPlan 3D: Announcement** (`neonplan3d.announce`) says a message with the same settings – when the doorbell rings, say –, also with no NeonPlan page open; without a room to every room, with **Rooms** to those named, with **Floor** to one floor; several rooms leave out those in their quiet time. With **On NeonPlan screens** every open NeonPlan screen speaks the message itself – with a chime – and shows it big; with **Screens** only those with these screen names. So an old wall tablet becomes an announcement speaker too. This needs a voice pipeline with text-to-speech in Home Assistant; browsers play sound only after a first tap on the page – in Fully Kiosk switch on **Autoplay Audio** under Web Content Settings. A wall tablet with Fully Kiosk can be a speaker itself: choose the Fully Kiosk integration's media player in the room form under **📢 Announcements through** | 3.90 €, in the Supporter Pass |
-| **Window watch** | warns when a window has been open in the cold (below 12 °C outside) for more than 20 minutes or the heating runs with a window open (10 minutes): the room pulses, the warning bar names the window and the time; "Which windows have been open too long?" visits them. Quiet at night (from release 3): create a helper (toggle) `input_boolean.window_watch_quiet` in Home Assistant, and it does not warn while that is on – turned on by an automation at night or when the blinds are down | free |
+| **Window watch** | warns when a window has been open in the cold (below 12 °C outside) for more than 20 minutes or the heating runs with a window open (10 minutes): the room pulses, the warning bar names the window and the time; "Which windows have been open too long?" visits them. Quiet at night (from release 3): create a helper (toggle) `input_boolean.window_watch_quiet` in Home Assistant, and it does not warn while that is on – turned on by an automation at night or when the blinds are down. From release 4 each of the two warnings can be switched off on its own in the module's settings, and with NeonPlan 4.1.2 only windows to the outside count: a window or sliding door between two rooms (to a conservatory, say) does not warn | free |
+
+### 7.6 Furniture workshop (supporter beta)
+
+In the **furniture workshop** you build furniture yourself instead of taking a ready-made piece from the library. There are two kits, both modules (7.5): the **stair kit** and the **kitchen kit**. Since 4.3 there is also **Own models**: 3D models of your own as GLB files (further down). The kits come only with the Supporter Pass; the kitchen kit is still a beta.
+
+**How to build stairs:**
+
+1. **Open the workshop:** **⚙ Settings → Extensions → Furniture workshop: Stairs**, or in the furniture library under **My furniture → Build new stairs**.
+2. **Create:** under **Template for new stairs** pick a shape – straight, L or U shape, with a landing or winders, S shape, space-saving stairs or **spiral stairs** – and **Create new stairs**.
+3. **Adjust:** the stairs stand in 3D on the left, to turn and zoom; the view stays while you change things on the right. You set the steps, width and going (with several flights also per flight), turns, open or closed construction, underside, stringers, railings on the left and right (wood, bars, glass, balustrade), a handrail on the wall and colours. Spiral stairs have a diameter, a turn, a direction and a column instead; their railing is on the outside. Every change is saved at once. When something does not fit (too steep, too little headroom, too narrow), one sentence says why – the stairs stay as they last fitted.
+4. **Into the plan:** **Put into the plan**, or tap the stairs' card in the furniture library under **My furniture**. They go into the middle of the selected room on the open floor; the height follows the storey, and the opening in the floor above is cut by itself.
+
+**Placing several times and changing:** stairs from the workshop can be placed more than once. A change in the workshop applies to every copy in the plan; each one fits its height to its own storey. For a variant: **Save as a copy**. In the plan such stairs show **Open in the workshop**; moving and turning works as with any furniture. Stairs added before the workshop have the button **Take into the furniture workshop**. **Delete from the workshop** leaves placed stairs in the plan.
+
+**Good to know:** the workshop's stairs belong to their plan. Small spiral stairs are steep by nature; below about 1.6 m in diameter a note about a short step rule often appears. Stairs from the workshop stay visible on every device, also where the module is not installed.
+
+**Building a kitchen (beta):**
+
+1. **Open the workshop:** **⚙ Settings → Extensions → Furniture workshop: Kitchen**. Pick a template – a line, an L or a U kitchen, with or without an island – and **Create a new kitchen**. The kit turns it into a **proposal** with sink, hob, dishwasher, tall and wall units.
+2. **Unit by unit:** under **Units** each run of the kitchen is shown from the front, like the editor's wall view (tabs main run, leg, island), with the widths in cm. Tap a unit to change its type, width, front, front colour and handle, to move, duplicate or delete it, or to insert a new one to its left or right. About 30 unit types in the usual widths from 15 to 120 cm: base units, pull-outs, drawers, corner units, sink and hob units, oven under the hob, dishwasher, washing machine, shelf, filler; tall units for fridge, oven and pantry; wall units with a door, a flap or glass and three kinds of hood. Free space can be filled or closed with a filler. If something does not fit, it says how many centimetres are missing – the kitchen stays as it was.
+3. **Look:** fronts (flat or framed), handles and the colours of fronts, carcass, worktop, plinth and handles apply to the whole kitchen; every unit can have its own. At the top left of the preview you switch the look, for example to **Homely**, to see the colours – in Neon, NeonPlan draws furniture in the look's own colours.
+4. **Into the plan:** pick the room and **Place in the plan**. The kitchen goes against a fitting wall, in front of no door; in front of windows the proposal leaves out the wall units, and the sink likes to stand below one.
+5. **Hob:** link the cooker under **Device**, and its zones glow while it cooks.
+
+**Good to know:** as with the stairs, a change in the workshop applies to every copy in the plan. Notes tell you when something is impractical (hob in a corner, a wall unit over the hob, the dishwasher far from the sink, a narrow walkway at the island). A kitchen has at most 400 parts; very large kitchens are simplified first.
+
+#### Own models (beta)
+
+![Own models in the furniture workshop](images/release-4.3-own-models.jpg)
+
+"Own models" puts a 3D model of your own into your plan as a piece of furniture: the sofa you really have, the pool table, the floor lamp. You need it as a **GLB file** (binary glTF). You find such files at Sketchfab, Poly Pizza or in the Kenney Furniture Kit, for example, and Blender saves them with File → Export → glTF 2.0 (format "glTF Binary (.glb)").
+
+The module is part of the furniture workshop and comes with the Supporter Pass. It needs NeonPlan 4.3.0 or newer.
+
+**How it works**
+
+1. **⚙ Settings → Extensions → Furniture workshop: Own models**.
+2. **Choose a GLB file.** After a few seconds the model stands in the preview.
+3. If the page asks **"How big is the piece really?"**, enter its longest side in centimetres and press "Apply". That happens with files that give no real measures.
+4. If the model lies on its side or faces the wrong way: **Quarter turn** and **Tip up**.
+5. **Place in the plan** and tap a room. From then on it is a piece of furniture like any other: move it, turn it, resize it, hang it on a wall.
+6. **Save the piece** takes you back to the overview. All your models are there under **My models**; a tap on one opens it again to change it. Every change is saved at once.
+
+The model is also in the furniture library under **My furniture**.
+
+**What NeonPlan makes of the file**
+
+NeonPlan should run smoothly on an old wall tablet too. So every model is simplified when it is loaded:
+
+- **Detail when loading:** "Coarse" (about 1,500 triangles), "Medium" (3,000) or "Fine" (6,000). Set it before you choose the file. "Medium" is enough for most furniture.
+- **Colours:** pictures on the faces (textures) are not drawn. Each face takes the colour its picture has at that spot. That gives eight colours at most. A pattern laid many times over the piece (fabric, wood grain) becomes one colour.
+- **Edges:** NeonPlan draws lines along the creases of the model, as on the built-in furniture.
+
+The finished model is kept in your plan, not the file. Nothing has to be installed on your other devices (wall tablet, phone).
+
+**Adjusting**
+
+- **Size:** width, depth and height in centimetres. With "Keep the proportions" the other measures follow.
+- **Colours:** change any colour, or let it follow your style (wood, fabric, metal …). The piece then changes with the style.
+- **Draw the edges:** off, if the lines look restless on a very round model.
+- **Show faces from both sides:** helps if faces are missing or you can see through the model. It doubles the triangles.
+- **Load another file:** replaces the shape. Every copy in the plan changes with it.
+- **Make a copy** and **Delete the model:** a deleted model leaves its copies standing in the plan.
+
+**Limits**
+
+- **.glb** only. Save a .gltf with separate files as .glb first.
+- Files up to 100 MB and 1.5 million triangles.
+- Files with **Draco compression** are refused (save without compression). Meshopt compression is read.
+- No animations, no moving parts, no glow with a lamp.
+- Up to 40 models a plan.
+- On an old wall tablet rather a few models in "Medium", or several in "Coarse".
+- NeonPlan Print prints an own model as a plain block, not in its shape.
+
+**Important:** we cannot repair models from elsewhere. What the file does not give, NeonPlan does not show either. For models from the web, mind the licence of the file.
+
+The module is a beta. Please report problems as a GitHub issue, best with the file or a link to it.
 
 ## 8. The dashboard card
 
@@ -1545,12 +1628,19 @@ accent: "#ff8a00"       # an accent colour of your own (neon lines, buttons, pin
 markers: important      # none | room | important | all
 marker_size: normal     # small | normal | large
 marker_names: false     # true: devices with an own name show it under their marker
+view_only: false        # since 4.0.3, true: view only – the card shows everything but switches nothing (against accidental taps on a wall tablet); the room panel shows its controls locked
 central: true           # the star with the central menu (all lights, blinds, favourites)
 buttons:                # own buttons for this card only (replace the ones from the editor)
   - label: Blinds
     icon: window-shutter
     action: fire_dom_event   # navigate | more_info | service | fire_dom_event
     data: { browser_mod: { service: browser_mod.popup, data: { title: Blinds, content: { type: "custom:my-blind-card" } } } }
+device_actions:         # since 4.2: an own tap and long press (hold) per device; left out = as always
+  media_player.tv:
+    tap: { action: navigate, target: /lovelace/remote }
+    hold: { action: more_info }        # without target: the device itself
+  light.hall:
+    tap: { action: none }              # a tap does nothing (a swipe still dims)
 heatmap: none           # none | temperature | humidity | co2 | values (numbers at the room names)
 room_panel: true        # tapping a room opens the room panel
 room_names: true
@@ -1577,6 +1667,7 @@ roof: true              # false: show the house without its roof
 roof_fade: true         # false: the roof stays on the house while zooming in
 plain: false            # true: floor plan only – walls, doors, windows and stairs without furniture
 start_view: { theta: 0.8, phi: 1.0, radius: 20 }   # a start view of this card's own; the line is shown in the editor under Start view (leave out = the plan's)
+start_view_portrait: { theta: 2.4, phi: 1.0, radius: 24 }   # since 4.0.2: a second start view for while the screen is held upright; turning the tablet moves the house view to the one that fits (leave out = start_view)
 idle_return: 0          # seconds without a touch until the start view
 night: "off"            # off | sun | "22:00-06:00"
 idle_orbit: false
@@ -1646,7 +1737,7 @@ Home Assistant's own backup includes NeonPlan 3D completely as well.
 - Time travel reads the history from Home Assistant's recorder, only for the devices of the plan. It never reads people or their trackers.
 - **Locating** evaluates the Bluetooth signals only in Home Assistant. Nothing about who is where leaves your house.
 - **Help make NeonPlan better (voluntary, off by default):** under **⚙ Settings → 🛟 Help improve** you can switch on anonymous usage and error reports. An admin who has not switched them on sees one invitation in the editor; **Have a look** opens the setting, **Not now** hides it for good on that device. Then at most one report a day (and at most one batch of error messages an hour) goes to api.mastershort.de.
-  - **Sent:** a random id (not Home Assistant's, made when you switch it on), the versions of NeonPlan, Home Assistant and Python, the language, the installed packs and Pro add-ons, counts from the plan (floors, rooms, furniture, linked devices, cameras), device type, browser and system of the screens with frame rate and graphics class, how often each view was opened, and NeonPlan's error messages without names and addresses.
+  - **Sent:** a random id (not Home Assistant's, made when you switch it on), the versions of NeonPlan, Home Assistant and Python, the language, the installed packs and Pro add-ons (for modules their release and whether their code is approved), counts from the plan (floors, rooms, furniture, linked devices, cameras), device type, browser and system of the screens with frame rate and graphics class, how often each view was opened, and NeonPlan's error messages without names and addresses.
   - **Never sent:** names, entities, areas, the shape of your floor plan, IP addresses, your Home Assistant installation's id, user names, your licence key – and nothing from locating.
   - **"View report"** shows exactly the next report before it is sent. **"Delete data"** removes everything already sent. Switching off forgets the id.
 
@@ -1654,7 +1745,7 @@ Home Assistant's own backup includes NeonPlan 3D completely as well.
 
 ## 12. FAQ and troubleshooting
 
-**Help and feedback:** report a bug as an [issue on GitHub](https://github.com/Mastershort/neonplan3d/issues/new/choose) and an idea as a [discussion](https://github.com/Mastershort/neonplan3d/discussions/categories/ideas). Nothing gets lost, everyone sees the state, and you are credited in the release notes once it is built. The two buttons for it are also at the bottom of the editor's sidebar and on the Extensions page.
+**Help and feedback:** report a bug as an [issue on GitHub](https://github.com/Mastershort/neonplan3d/issues/new/choose) and ask questions or share ideas in the [NeonPlan Community](https://community.neonplan.app). Nothing gets lost, everyone sees the state, and you are credited in the release notes once it is built. The two buttons for it are also at the bottom of the editor's sidebar and on the Extensions page.
 
 **How do I get the latest update?**
 Settings → System → Updates. The Marketplace only looks for new versions every few hours, so a fresh update may not show there yet; then look again a little later. With HACS (Home Assistant before 2026.11) it works right away: HACS → NeonPlan 3D → ⋮ → **Update information** → **Download**. Then restart Home Assistant and reload the page (Ctrl+F5; in the Companion app: Settings → Companion app → reset frontend cache).

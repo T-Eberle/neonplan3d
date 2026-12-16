@@ -2,7 +2,7 @@
 
 import { formatImperial, lengthUnit, parseLength } from "./units.ts";
 import { css, html, LitElement, nothing, type PropertyValues } from "lit";
-import { BuildingController } from "./building-controller.ts";
+import { BuildingController, startView } from "./building-controller.ts";
 import { countView, deviceClass } from "./diagnostics.ts";
 import type { NowInput, NowTarget } from "./now.ts";
 import type { NowMode } from "./components/now-list.ts";
@@ -32,9 +32,11 @@ import { setCustomStyles } from "./looks.ts";
 import { keepInRoom, snapToWall } from "./geometry/snap.ts";
 import { furnitureName } from "./furniture-names.ts";
 import { confirmEntities, defaultHeight, entityName, kindOf } from "./devices.ts";
-import { canLift, zonesOf, type LampMount } from "./model.ts";
+import { canLift, ENERGY_DEVICES, zonesOf, type LampMount } from "./model.ts";
+import { houseTool, isToMirror, mirrorChannel, mirrorId, type FromMirror, type MirrorView } from "./mirror.ts";
 import { mountBase, packsVersion } from "./packs.ts";
-import { hasFeature, labOn, registerUrl, released, UNRELEASED } from "./features.ts";
+import { hasFeature, labOn, registerUrl, released, shopUrl, UNRELEASED } from "./features.ts";
+import { markTrialNote, seenTrialNotes, trialDate, trialNote, trialOffered, type Trial } from "./trial.ts";
 import { mountLocateLab } from "./locate-lab.ts";
 import { directorOnHere } from "./director.ts";
 import { loadVoice, micProbeDone, screenName, voiceOnHere } from "./load-voice.ts";
@@ -80,6 +82,9 @@ export class Floorplan3dPanel extends LitElement {
     _printDot: { state: true },
     _readyPacks: { state: true },
     _shopConnected: { state: true },
+    _trial: { state: true },
+    _focusTrial: { state: true },
+    _trialNote: { state: true },
     _giftLater: { state: true },
     _showOpen: { state: true },
     _editorReady: { state: true },
@@ -88,6 +93,9 @@ export class Floorplan3dPanel extends LitElement {
     _walking: { state: true },
     _overview: { state: true },
     _site: { state: true },
+    _mirrorView: { state: true },
+    _mirrorDoc: { state: true },
+    _mirrorGone: { state: true },
     _wallMode: { state: true },
     _explode: { state: true },
     _keepRoof: { state: true },
@@ -142,6 +150,12 @@ export class Floorplan3dPanel extends LitElement {
   private declare _readyPacks: number;
   /** Whether this installation is connected to the shop (null until known). */
   private declare _shopConnected: boolean | null;
+  /** The free trial of all extensions as the shop last told it (null without a key or before it is known). */
+  private declare _trial: Trial | null;
+  /** A locked Pro feature led to the extensions page with the trial on offer: when (the page shows its card first). */
+  private declare _focusTrial: number;
+  /** The one-time note before or after the end of the trial shown on this visit (see trial.ts). */
+  private declare _trialNote: "ending" | "ended" | null;
   /** "Later" on the gift notice: gone for this visit. */
   private declare _giftLater: boolean;
   /** The view's "Show" menu (walls, floors, heat map, names, trail, cameras, weather) is open. */
@@ -233,6 +247,15 @@ export class Floorplan3dPanel extends LitElement {
   private declare _screen: string;
 
   private readonly data = new BuildingController(this);
+  /** "3D in its own window" (?mirror=<id>): this panel only shows the 3D view of the editor in another window. */
+  private readonly mirrorKey = typeof location === "undefined" ? null : mirrorId(location.search);
+  private mirrorCh: BroadcastChannel | null = null;
+  /** What the editor shows (null until it answered), and its draft. */
+  private declare _mirrorView: MirrorView | null;
+  private declare _mirrorDoc: Building | null;
+  /** The editor closed or left: the window keeps the last picture. */
+  private declare _mirrorGone: boolean;
+  /** The last thing chosen here: when the editor echoes it, the camera stays (it is already looking). */
   private locateLab: (() => void) | null = null;
   /** Time travel (Pro): the last 24 hours replayed, read-only. */
   private readonly tt = new TimeTravel(this);
@@ -248,6 +271,9 @@ export class Floorplan3dPanel extends LitElement {
     this._printDot = false;
     this._readyPacks = 0;
     this._shopConnected = null;
+    this._trial = null;
+    this._focusTrial = 0;
+    this._trialNote = null;
     this._giftLater = false;
     this._showOpen = false;
     this._editorReady = !!customElements.get("fp3d-editor");
@@ -255,9 +281,10 @@ export class Floorplan3dPanel extends LitElement {
     this._roomId = null;
     this._walking = false;
     this._overview = false;
-    this._site = new URLSearchParams(location.search).get("plan") === "site";
-    // the floor plan: from a link (?plan=), else the one last shown on this device
-    void this.data.switchPlan(new URLSearchParams(location.search).get("plan") ?? prefs.get("plan"));
+    // the floor plan or the property: from a link (?plan=), else what this device showed last (#1447)
+    const start = startView(new URLSearchParams(location.search).get("plan"), prefs.get("plan"));
+    this._site = start.site;
+    void this.data.switchPlan(start.plan);
     // the wall view stays as it was last set on this device (#309)
     this._wallMode = prefs.get("walls") === "cut" ? "cut" : "auto";
     this._explode = prefs.get("explode") !== "0";
@@ -316,6 +343,9 @@ export class Floorplan3dPanel extends LitElement {
     this._micProbe = false;
     this._voiceHere = voiceOnHere();
     this._screen = screenName();
+    this._mirrorView = null;
+    this._mirrorDoc = null;
+    this._mirrorGone = false;
   }
 
   private t(key: I18nKey, vars?: Record<string, string | number>): string {
@@ -357,6 +387,7 @@ export class Floorplan3dPanel extends LitElement {
       const owner = siteOwner(roomId, MAIN_PLAN);
       this.pendingRoom = { plan: owner.plan, floorId: null, roomId: owner.id };
       this._site = false;
+      prefs.set("plan", owner.plan);
       if (owner.plan === this.data.planId) this.requestUpdate();
       else this.pickPlan(owner.plan);
       return;
@@ -427,7 +458,12 @@ export class Floorplan3dPanel extends LitElement {
 
   /** The panel's own entries under More: the show menu, time travel, Home Assistant's menu, the phone view's switch. */
   private phoneExtras(): NavMoreItem[] {
+    // the phone has no header with the plan picker: the plans and the property are chosen here (#1447)
+    const plans = this.data.plans.length > 1 ? this.data.plans : [];
+    const site = plans.some((p) => p.site?.on);
     return [
+      ...plans.map((p) => ({ id: `plan:${p.id}`, icon: "▦", label: planLabel(this.hass, plans, p.id), pressed: !this._site && p.id === this.data.planId })),
+      ...(site ? [{ id: "site", icon: "⌂", label: this.t("plan_site"), pressed: this._site }] : []),
       { id: "show", icon: "👁", label: this.t("show_menu") },
       { id: "tt", icon: "⏪", label: this.t("tt_chip") },
       { id: "menu", icon: "☰", label: "Home Assistant" },
@@ -436,7 +472,9 @@ export class Floorplan3dPanel extends LitElement {
   }
 
   private phoneMore(id: string): void {
-    if (id === "show") this._showOpen = true;
+    if (id.startsWith("plan:")) this.pickPlan(id.slice(5));
+    else if (id === "site") this.showSite();
+    else if (id === "show") this._showOpen = true;
     else if (id === "tt") this.toggleTimeTravel();
     else if (id === "menu") this.dispatchEvent(new CustomEvent("hass-toggle-menu", { bubbles: true, composed: true }));
     else if (id === "off") this.setPhone(false);
@@ -672,6 +710,8 @@ export class Floorplan3dPanel extends LitElement {
   private showSite(): void {
     if (this.tt.active) this.tt.stop();
     this._site = true;
+    // remembered like a plan: the panel opens on the property again
+    prefs.set("plan", "site");
     this._floorId = null;
     this._roomId = null;
     this._mode = "view";
@@ -705,6 +745,7 @@ export class Floorplan3dPanel extends LitElement {
       this._site = false;
       this._floorId = null;
       this._roomId = null;
+      prefs.set("plan", plan);
     }
     if (plan === this.data.planId) return;
     if (this.tt.active) this.tt.stop();
@@ -788,6 +829,14 @@ export class Floorplan3dPanel extends LitElement {
   connectedCallback(): void {
     super.connectedCallback();
     window.addEventListener("keydown", this.onKey);
+    if (this.mirrorKey && !this.mirrorCh) {
+      this.mirrorCh = mirrorChannel(this.mirrorKey);
+      if (this.mirrorCh) {
+        this.mirrorCh.onmessage = (e: MessageEvent) => this.onMirrorMessage(e.data);
+        this.toEditor({ type: "hello" });
+        window.addEventListener("pagehide", this.mirrorLeave);
+      }
+    }
     // the card's Pro hint links here ("?tab=extensions")
     const query = new URLSearchParams(location.search);
     if (query.get("tab") === "extensions") this._mode = "extensions";
@@ -805,6 +854,7 @@ export class Floorplan3dPanel extends LitElement {
     getLicense(this.hass)
       .then((lic) => {
         this._shopConnected = !!lic.active;
+        this.takeTrial(lic.active ? (lic.trial ?? null) : null);
         // "3 new" (shop offers) only for customers who bought something: a free user is not nudged on the tab, the
         // offers still wait under Extensions (fun packs and taster packs are gifts, not purchases)
         const bought = (lic.packs ?? []).some((p) => !/^(mastershort\.)?fun_|_sample$/.test(p.id));
@@ -814,6 +864,24 @@ export class Floorplan3dPanel extends LitElement {
         this._readyPacks = lic.active ? unseenUpdates(lic.updates ?? []).length + (lic.packs ?? []).filter((p) => p.installed === null).length : 0;
       })
       .catch(() => undefined);
+  }
+
+  /**
+   * The trial as the shop told it: locked Pro features offer it while it may start; a note shows once in the last two
+   * days and once after the end (remembered per trial in this browser, see trial.ts).
+   */
+  private takeTrial(trial: Trial | null): void {
+    this._trial = trial;
+    const note = trialNote(trial, Date.now(), seenTrialNotes());
+    if (!note) return;
+    markTrialNote(note.key);
+    this._trialNote = note.kind;
+  }
+
+  /** The way from a locked Pro feature: the extensions page, with the trial's card first while it is on offer. */
+  private openExtensions(e: Event): void {
+    if ((e as CustomEvent).detail === "trial") this._focusTrial = Date.now();
+    this.setMode("extensions");
   }
 
   /** The extensions page was opened: the NeonPlan Print dot has done its job (only remembered for supporters). */
@@ -826,6 +894,7 @@ export class Floorplan3dPanel extends LitElement {
   disconnectedCallback(): void {
     super.disconnectedCallback();
     window.removeEventListener("keydown", this.onKey);
+    this.mirrorLeave();
     this.tt.stop();
     this.locateLab?.();
     this.locateLab = null;
@@ -833,6 +902,7 @@ export class Floorplan3dPanel extends LitElement {
 
   protected render() {
     if (this.hass && !languageReady(this.hass.language)) return nothing;
+    if (this.mirrorKey) return this.renderMirror();
     this.checkOffers();
     const b = this.data.building;
     setCustomStyles(b?.settings.styles_custom);
@@ -1178,6 +1248,19 @@ export class Floorplan3dPanel extends LitElement {
         );
       else notices.push(html`<div class="fp3d-notice fp3d-notice-warn">${d.backendVersion ? this.t("needs_restart", { version: d.backendVersion, frontend: d.frontendVersion }) : this.t("needs_restart_old")}</div>`);
     }
+    if (this._trialNote && this._trial && this.isAdmin) {
+      const ended = this._trialNote === "ended";
+      const date = this._trial.until ? trialDate(this._trial.until, this.hass?.language) : "";
+      notices.push(
+        html`<div class="fp3d-notice" role="note">
+          <span>${ended ? this.t("trial_note_ended") : this.t("trial_note_ending", { date })}</span>
+          ${ended
+            ? html`<a class="fp3d-btn fp3d-primary" style="text-decoration:none" href=${shopUrl(this.hass?.language)} target="_blank" rel="noopener" @click=${() => (this._trialNote = null)}>${this.t("pro_shop")}</a>`
+            : html`<button class="fp3d-btn fp3d-primary" @click=${() => ((this._trialNote = null), this.setMode("extensions"))}>${this.t("ext_tab")}</button>`}
+          <button class="fp3d-btn" @click=${() => (this._trialNote = null)}>${this.t("close")}</button>
+        </div>`,
+      );
+    }
     if (d.saveState === "error" && d.saveError) {
       notices.push(html`<div class="fp3d-notice fp3d-notice-error">${this.t("save_failed_detail", { error: d.saveError })}</div>`);
     }
@@ -1213,6 +1296,8 @@ export class Floorplan3dPanel extends LitElement {
       @packs-changed=${() => void this.data.reloadPacks()}
       @offers-seen=${() => (this._newOffers = 0)}
       @packs-ready=${(e: CustomEvent<number>) => (this._readyPacks = e.detail)}
+      @trial-changed=${(e: CustomEvent<Trial | null>) => (this._trial = e.detail)}
+      .focusTrial=${this._focusTrial}
     ></fp3d-extensions>`;
   }
 
@@ -1236,6 +1321,7 @@ export class Floorplan3dPanel extends LitElement {
       @plans-changed=${() => void this.data.reloadPlans()}
       .narrow=${this.narrow}
       .packs=${this.data.packs}
+      .trialDays=${trialOffered(this._trial) ? (this._trial?.days ?? 0) : 0}
       @packs-changed=${() => void this.data.reloadPacks()}
       @director-here=${() => (this._director = directorOnHere())}
       @voice-here=${() => {
@@ -1243,9 +1329,106 @@ export class Floorplan3dPanel extends LitElement {
         this._screen = screenName();
       }}
       @mic-probe=${() => loadVoice().then(() => (this._micProbe = true)).catch(() => undefined)}
-      @open-extensions=${() => this.setMode("extensions")}
+      @open-extensions=${this.openExtensions}
       @building-changed=${(e: CustomEvent<{ building: Building }>) => this.data.edit(e.detail.building)}
     ></fp3d-editor>`;
+  }
+
+  private toEditor(m: FromMirror): void {
+    try {
+      this.mirrorCh?.postMessage(m);
+    } catch {
+      /* closed */
+    }
+  }
+
+  private readonly mirrorLeave = () => {
+    window.removeEventListener("pagehide", this.mirrorLeave);
+    if (!this.mirrorCh) return;
+    this.toEditor({ type: "bye" });
+    this.mirrorCh.close();
+    this.mirrorCh = null;
+  };
+
+  private onMirrorMessage(m: unknown): void {
+    if (!isToMirror(m)) return;
+    if (m.type === "bye") {
+      this._mirrorGone = true;
+      return;
+    }
+    // the camera stays where it was turned (as in the editor's 3D pane): a choice in the plan is only marked
+    if (m.building) this._mirrorDoc = m.building;
+    this._mirrorView = m.view;
+    this._mirrorGone = false;
+  }
+
+  private mirrorFullscreen(): void {
+    const el = this.renderRoot.querySelector<HTMLElement>(".fp3d-mirror");
+    if (document.fullscreenElement) void document.exitFullscreen().catch(() => undefined);
+    else void el?.requestFullscreen?.().catch(() => undefined);
+  }
+
+  /** The 3D window: the editor's 3D view, big, for a second screen. Taps and drags go back to the editor. */
+  private renderMirror() {
+    const v = this._mirrorView;
+    const b = this._mirrorDoc ?? this.data.building;
+    if (!b) return html`<p class="fp3d-message">${this.t("loading")}</p>`;
+    const house = !!v && houseTool(v.tool);
+    const note = this._mirrorGone ? this.t("mirror_gone") : !v ? this.t("mirror_wait") : null;
+    return html`<div class="fp3d-app fp3d-clean fp3d-mirror">
+      <fp3d-view3d
+        class="fp3d-body"
+        .walkable=${false}
+        .pivotMark=${true}
+        .hass=${this.hass}
+        .building=${b}
+        .planId=${null}
+        .noSave=${true}
+        .packs=${this.data.packs}
+        .floorId=${house ? null : (v?.floorId ?? b.floors[0]?.id ?? null)}
+        .roomId=${null}
+        .wallMode=${house ? "auto" : (v?.wallMode ?? "auto")}
+        .explode=${false}
+        .weather=${!!v?.fx}
+        .petsOn=${!!v?.fx}
+        .ghostOn=${!!v?.fx}
+        .sunFx=${!!v?.fx}
+        .keepRoof=${house}
+        .markerMode=${"important"}
+        .heatMode=${"none"}
+        .theme=${v?.style ?? this._theme}
+        .showEnergy=${false}
+        .holograms=${v?.tool === "energy" ? true : null}
+        .flows=${false}
+        ?furnish=${!!v?.furnish && !this._mirrorGone}
+        .furnishTypes=${v?.tool === "energy" ? ENERGY_DEVICES : v?.tool === "roof" ? [] : null}
+        .selectedFurniture=${v?.furniture ?? null}
+        .selectedDevice=${v?.device ?? null}
+        .quality=${this._quality}
+        .floorThumbs=${false}
+        .roomLabels=${v?.names ?? true}
+        .floorStack=${house ? "stacked" : "single"}
+        .panelOpen=${false}
+        .alerts=${false}
+        .scenes=${false}
+        @furniture-select=${(e: CustomEvent<{ id: string | null }>) => this.toEditor({ type: "select", kind: "furniture", id: e.detail.id })}
+        @device-select=${(e: CustomEvent<{ id: string | null }>) => this.toEditor({ type: "select", kind: "device", id: e.detail.id })}
+        @furniture-move=${(e: CustomEvent<{ id: string; x: number; z: number }>) => this.toEditor({ type: "move", kind: "furniture", ...e.detail })}
+        @device-move=${(e: CustomEvent<{ id: string; x: number; z: number }>) => this.toEditor({ type: "move", kind: "device", ...e.detail })}
+        @floor-tap=${(e: CustomEvent<{ floorId: string | null }>) => this.toEditor({ type: "floor", floorId: e.detail.floorId })}
+        @room-tap=${(e: CustomEvent<{ floorId: string | null; roomId: string | null }>) => this.toEditor({ type: "room", floorId: e.detail.floorId, roomId: e.detail.roomId })}
+      ></fp3d-view3d>
+      ${note ? html`<div class="fp3d-mirror-note">${note}</div>` : nothing}
+      <div class="fp3d-mirror-bar">
+        ${v && !house && !this._mirrorGone
+          ? html`<div class="fp3d-seg">
+              <button aria-pressed=${v.wallMode === "auto"} @click=${() => this.toEditor({ type: "walls", mode: "auto" })}>${this.t("walls_auto")}</button>
+              <button aria-pressed=${v.wallMode === "cut"} @click=${() => this.toEditor({ type: "walls", mode: "cut" })}>${this.t("walls_cut")}</button>
+            </div>`
+          : nothing}
+        <button class="fp3d-btn" title=${this.t("mirror_fullscreen_hint")} @click=${() => this.mirrorFullscreen()}>${this.t("mirror_fullscreen")}</button>
+      </div>
+    </div>`;
   }
 
   /** A single-row bar scrolls sideways with the mouse wheel (a desktop has no swipe). */
@@ -1347,6 +1530,7 @@ export class Floorplan3dPanel extends LitElement {
           .planId=${this._site ? null : this.data.planId}
           .noSave=${this._site}
           .packs=${this.data.packs}
+          .trialDays=${trialOffered(this._trial) ? (this._trial?.days ?? 0) : 0}
           .floorStack=${this._floorStack}
           .roomLabels=${this._roomNames}
           .controlsRight=${this._controlsRight}
@@ -1393,7 +1577,7 @@ export class Floorplan3dPanel extends LitElement {
           ?showStats=${this._stats}
           @status-change=${() => this.phoneOn && setTimeout(() => this.phoneShell()?.requestUpdate(), 0)}
           @room-tap=${this.onRoomTap}
-          @open-extensions=${() => this.setMode("extensions")}
+          @open-extensions=${this.openExtensions}
           @floor-tap=${(e: CustomEvent<{ floorId: string | null }>) => {
             this._floorId = e.detail.floorId;
             this._roomId = null;
@@ -1412,7 +1596,7 @@ export class Floorplan3dPanel extends LitElement {
               .room=${b.floors.flatMap((f) => zonesOf(f)).find((r) => r.id === this._roomId) ?? null}
               .floor=${b.floors.find((f) => zonesOf(f).some((r) => r.id === this._roomId)) ?? null}
               .building=${b}
-              .confirmEntities=${confirmEntities(this.hass, b.floors)}
+              .confirmEntities=${confirmEntities(this.hass, b.floors, b.settings.roof?.windows)}
               .sheets=${this._roomId ? (this.view3d()?.roomSheets(this._roomId) ?? null) : null}
               @sheet-open=${(e: CustomEvent<{ id: string }>) => this._roomId && this.view3d()?.openRoomSheet(this._roomId, e.detail.id)}
               @close=${() => (this._roomId = null)}
@@ -1842,6 +2026,38 @@ export class Floorplan3dPanel extends LitElement {
       .fp3d-body {
         flex: 1;
         min-height: 0;
+      }
+      .fp3d-mirror {
+        /* the window is only the house: it lies over Home Assistant's sidebar and header */
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        background: var(--fp3d-bg, #05070d);
+      }
+      .fp3d-mirror-note {
+        position: absolute;
+        top: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: min(560px, 90%);
+        padding: 8px 14px;
+        border-radius: 10px;
+        background: rgba(8, 12, 24, 0.86);
+        border: 1px solid var(--fp3d-accent, #22d3ee);
+        color: #e6f6ff;
+        font-size: 14px;
+        text-align: center;
+        pointer-events: none;
+        z-index: 5;
+      }
+      .fp3d-mirror-bar {
+        position: absolute;
+        bottom: 12px;
+        right: 12px;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        gap: 8px;
       }
       /* the colour well beside the look: a small round swatch, the reset arrow next to it */
       .fp3d-style-pick {

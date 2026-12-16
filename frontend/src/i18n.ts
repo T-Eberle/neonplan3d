@@ -12,6 +12,10 @@ const de = {
   open_editor: "Editor öffnen",
   phone_hint: "Zeichnen geht am besten am PC oder Tablet – auf dem Handy kannst du ansehen und bedienen.",
   loading: "Lädt …",
+  mirror_wait: "Warte auf den Editor … Tippe im Editor auf „3D in eigenem Fenster“.",
+  mirror_gone: "Der Editor ist geschlossen. Dieses Fenster zeigt den letzten Stand.",
+  mirror_fullscreen: "Vollbild",
+  mirror_fullscreen_hint: "Die 3D-Ansicht füllt den ganzen Bildschirm (Esc beendet das)",
   load_error: "Laden fehlgeschlagen",
   saving: "Speichert …",
   saved: "Gespeichert",
@@ -428,6 +432,7 @@ const de = {
   voice_no_pipeline: "Keine Spracherkennung in Assist eingerichtet (Einstellungen → Sprachassistenten).",
   voice_denied: "Mikrofon nicht freigegeben – nur über https und mit Freigabe im Browser bzw. in Fully Kiosk.",
   voice_error: "Sprachsteuerung: {msg}",
+  error_webgl: "Der Browser stellt gerade keine 3D-Grafik (WebGL) bereit – am Grundriss liegt es nicht. Browser oder App ganz schließen und neu starten; hilft das nicht, in den Browser-Einstellungen die Hardware-Beschleunigung einschalten oder den Rechner neu starten.",
   card_voice: "Sprachsteuerung (Mikrofon-Knopf)",
   card_voice_hint: "„Zeig das Wohnzimmer“ zeigt den Raum, andere Sätze gehen an Assist. Braucht https und ein freigegebenes Mikrofon",
   voice_sentences_distinct: "Nur eindeutige („Zeig …“, „Frag das Haus …“, „NeonPlan, …“)",
@@ -705,6 +710,7 @@ const de = {
   ext_tab: "Erweiterungen",
   offers_kind_pack: "Möbel-Pack",
   offers_kind_pro: "Pro-Erweiterung",
+  offers_pass_only: "Nur im Supporter-Pass",
   offers_kind_bundle: "Bundle",
   offers_kind_fun: "Fun-Pack · kostenlos für Kunden",
   offers_dot: "Neues im Shop",
@@ -831,6 +837,9 @@ const de = {
   holo_media_paused: "Pause",
   pro_locked: "Diese Funktion ist eine Pro-Erweiterung. Nach dem Kauf erscheint sie unter Erweiterungen › Shop-Verbindung und lässt sich dort installieren.",
   pro_shop: "Zum Shop",
+  trial_try: "{days} Tage alle Erweiterungen kostenlos testen",
+  trial_note_ending: "Dein Test aller Erweiterungen endet am {date}. Deine Einstellungen bleiben danach erhalten.",
+  trial_note_ended: "Dein Test ist vorbei – deine Einstellungen bleiben. Was dir gefallen hat, bekommst du einzeln, mit Pro komplett oder dem Supporter-Pass.",
   pack_missing_item: "Möbel aus entferntem Pack",
   pack_error_bad_signature: "Das Pack wurde verändert oder seine Unterschrift ist ungültig.",
   pack_error_unknown_publisher: "Dieses Pack stammt nicht von einem bekannten Herausgeber.",
@@ -855,6 +864,8 @@ const de = {
   holo_autarky: "Autarkie jetzt",
   holo_house_now: "Haus jetzt",
   furn_name: "Name (optional)",
+  furn_uncut: "Im Schnitt ganz lassen",
+  furn_uncut_hint: "Das Möbel wird in der Schnittansicht nicht mit den Wänden abgeschnitten – ein hoher Schrank oder eine Treppe bleibt ganz zu sehen.",
   furn_mirror: "Spiegeln",
   furn_mirror_hint: "Links und rechts vertauschen – das L-Sofa andersherum, der Schrank mit der Tür auf der anderen Seite, die Küchenzeile gespiegelt.",
   furn_plant_card: "Anlagenkarte (Hologramm) zeigen",
@@ -1033,6 +1044,7 @@ const de = {
   lib_room_garage: "Garage",
   lib_room_garden: "Garten",
   lib_room_hobby: "Hobby & Fitness",
+  lib_kind_mine: "Meine Möbel",
   lib_kind_sofa: "Sofas",
   lib_kind_seating: "Sitzmöbel",
   lib_kind_table: "Tische",
@@ -1423,6 +1435,8 @@ const de = {
   marker_show_never: "Ausblenden",
   card_marker_names: "Eigene Namen an den Symbolen",
   card_marker_names_hint: "Jedes Gerät mit eigenem Namen zeigt ihn klein unter seinem Symbol – drei Thermometer im Garten bleiben unterscheidbar.",
+  card_view_only: "Nur ansehen",
+  card_view_only_hint: "Die Karte zeigt alles, schaltet aber nichts: Ein Tippen am Wandtablet kann nichts versehentlich ein- oder ausschalten.",
   furn_power: "Leistungssensor (W)",
   furn_meter_reading: "Zählerstand (m³ oder Liter)",
   furn_holo: "Hologramm über dem Gerät (Energie Pro)",
@@ -1501,6 +1515,10 @@ const en: Record<keyof typeof de, string> = {
   open_editor: "Open editor",
   phone_hint: "Drawing works best on a PC or tablet – on a phone you can look around and control your home.",
   loading: "Loading …",
+  mirror_wait: "Waiting for the editor … In the editor, tap “3D in its own window”.",
+  mirror_gone: "The editor is closed. This window shows the last state.",
+  mirror_fullscreen: "Full screen",
+  mirror_fullscreen_hint: "The 3D view fills the whole screen (Esc ends it)",
   load_error: "Loading failed",
   saving: "Saving …",
   saved: "Saved",
@@ -1917,6 +1935,7 @@ const en: Record<keyof typeof de, string> = {
   voice_no_pipeline: "No speech to text set up in Assist (Settings → Voice assistants).",
   voice_denied: "Microphone not allowed – only over https and with the permission in the browser or in Fully Kiosk.",
   voice_error: "Voice control: {msg}",
+  error_webgl: "The browser is not providing 3D graphics (WebGL) right now – your plan is fine. Close the browser or app completely and start it again; if that does not help, turn on hardware acceleration in the browser settings or restart the computer.",
   card_voice: "Voice control (microphone button)",
   card_voice_hint: "“Show the living room” shows the room, other sentences go to Assist. Needs https and an allowed microphone",
   voice_sentences_distinct: "Only distinct ones (\"Show …\", \"Ask the house …\", \"NeonPlan, …\")",
@@ -2194,6 +2213,7 @@ const en: Record<keyof typeof de, string> = {
   ext_tab: "Extensions",
   offers_kind_pack: "Furniture pack",
   offers_kind_pro: "Pro add-on",
+  offers_pass_only: "Only with the Supporter Pass",
   offers_kind_bundle: "Bundle",
   offers_kind_fun: "Fun pack · free for customers",
   offers_dot: "New in the shop",
@@ -2320,6 +2340,9 @@ const en: Record<keyof typeof de, string> = {
   holo_media_paused: "paused",
   pro_locked: "This feature is a Pro add-on. After the purchase it appears under Extensions › Shop connection and installs from there.",
   pro_shop: "To the shop",
+  trial_try: "Try all extensions free for {days} days",
+  trial_note_ending: "Your trial of all extensions ends on {date}. Your settings stay afterwards.",
+  trial_note_ended: "Your trial is over – your settings stay. What you liked you can get on its own, with the complete Pro bundle or the Supporter Pass.",
   pack_missing_item: "Furniture of a removed pack",
   pack_error_bad_signature: "The pack was changed or its signature is invalid.",
   pack_error_unknown_publisher: "This pack is not from a known publisher.",
@@ -2344,6 +2367,8 @@ const en: Record<keyof typeof de, string> = {
   holo_autarky: "Self-sufficiency now",
   holo_house_now: "House now",
   furn_name: "Name (optional)",
+  furn_uncut: "Keep whole in the cut view",
+  furn_uncut_hint: "The piece is not cut off with the walls in the cut view – a tall wardrobe or a stair stays whole.",
   furn_mirror: "Mirror",
   furn_mirror_hint: "Swap left and right – the L-sofa the other way round, the cabinet with its door on the other side, the kitchen run mirrored.",
   furn_plant_card: "Show the plant card (hologram)",
@@ -2522,6 +2547,7 @@ const en: Record<keyof typeof de, string> = {
   lib_room_garage: "Garage",
   lib_room_garden: "Garden",
   lib_room_hobby: "Hobby & fitness",
+  lib_kind_mine: "My furniture",
   lib_kind_sofa: "Sofas",
   lib_kind_seating: "Seating",
   lib_kind_table: "Tables",
@@ -2912,6 +2938,8 @@ const en: Record<keyof typeof de, string> = {
   marker_show_never: "Hide",
   card_marker_names: "Own names at the markers",
   card_marker_names_hint: "Every device with an own name shows it small under its marker – three thermometers in the garden stay apart.",
+  card_view_only: "View only",
+  card_view_only_hint: "The card shows everything but switches nothing: a touch on a wall tablet cannot turn anything on or off by accident.",
   furn_power: "Power sensor (W)",
   furn_meter_reading: "Meter reading (m³ or litres)",
   furn_holo: "Hologram over the device (Energy Pro)",
@@ -2988,16 +3016,17 @@ declare const __FP3D_LANG_HASH__: string;
  * load texts they do not need) and are fetched once when Home Assistant runs in that language. Missing
  * keys fall back to English.
  */
-// "zh" is Simplified Chinese (zh-Hans; zh-Hant reads it too until it has its own), "pt" Portuguese for Portugal and Brazil
-export const EXTRA_LANGUAGES = ["fr", "es", "nl", "it", "hu", "da", "sv", "nb", "nn", "fi", "cs", "pl", "ro", "sl", "sk", "zh", "pt", "tr"] as const;
+// "zh" is Simplified Chinese (zh-Hans), "zh-hant" Traditional Chinese (zh-Hant, Taiwan, Hong Kong, Macau),
+// "pt" Portuguese for Portugal and Brazil
+export const EXTRA_LANGUAGES = ["fr", "es", "nl", "it", "hu", "da", "sv", "nb", "nn", "fi", "cs", "pl", "ro", "sl", "sk", "zh", "zh-hant", "pt", "tr"] as const;
 const extra = new Map<string, Record<string, string>>();
 const pending = new Map<string, Promise<void>>();
 
 /** The language file a Home Assistant language needs (null: German or English, built in). */
 export function languageCode(lang: string | undefined): string | null {
   const raw = (lang ?? navigator.language).toLowerCase();
-  // plain "no" (Norwegian) reads as Bokmål
-  const code = raw.startsWith("no") ? "nb" : raw.slice(0, 2);
+  // plain "no" (Norwegian) reads as Bokmål; Chinese in Traditional script (zh-Hant, zh-TW, zh-HK, zh-MO) has its own file
+  const code = raw.startsWith("no") ? "nb" : /^zh[-_](hant|tw|hk|mo)/.test(raw) ? "zh-hant" : raw.slice(0, 2);
   return (EXTRA_LANGUAGES as readonly string[]).includes(code) ? code : null;
 }
 
@@ -3027,8 +3056,14 @@ export function loadLanguage(lang: string | undefined): Promise<void> {
 /**
  * Texts only the editor needs live in its own bundle (i18n-editor.ts): it adds them here when it loads, so the
  * main bundle every wall tablet loads carries the texts of the 3D view, the card and the panel only.
+ *
+ * They are kept on globalThis, not in this module: a page can hold the main bundle twice for a while (after an
+ * update the dashboard's script address and the panel's differ until the page is reloaded). The editor then added
+ * its texts to one copy and asked the other for them – the whole editor showed the raw keys ("tool_select").
  */
-const more: { de: Record<string, string>; en: Record<string, string> } = { de: {}, en: {} };
+type MoreTexts = { de: Record<string, string>; en: Record<string, string> };
+const shared = globalThis as { __fp3dMoreTexts?: MoreTexts };
+const more: MoreTexts = (shared.__fp3dMoreTexts ??= { de: {}, en: {} });
 
 export function addTexts(deTexts: Record<string, string>, enTexts: Record<string, string>): void {
   Object.assign(more.de, deTexts);

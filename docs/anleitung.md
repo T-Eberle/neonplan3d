@@ -158,6 +158,7 @@ Ein ausgewählter Raum zeigt rechts:
 - **Name** und **Bereich**: Die Verknüpfung mit einem Home-Assistant-Bereich ist das Wichtigste. Darüber findet NeonPlan 3D Lichter, Rollläden, Sensoren und Szenen des Raums.
 - **Name verschieben (seit 3.2):** Links neben dem Namen des ausgewählten Raums steht im Plan ein kleiner Griff ✥. Zieh ihn, und der Name steht woanders – im Plan und in 3D, etwa wenn sich bei vielen kleinen Räumen die Namen verdecken. Er wandert mit, wenn du den Raum verschiebst. Doppelt tippen auf den Griff oder **Namen zurück in die Raummitte** setzt ihn zurück. Wie groß die Namen in 3D sind, stellst du unter **⚙ Einstellungen → Haus → Größe der Raumnamen in 3D** ein (50–200 %).
 - **Bodenbelag**: Holz, Eiche, Fliesen, Teppich, Stein oder Beton erscheinen in 3D als dezentes Muster.
+- **Bodenfarbe** (neu): färbt den Boden des Raums in den wohnlichen Stilen, das Muster des Belags bleibt darunter sichtbar – dunkle Fliesen, graues Laminat, ein blauer Teppich. ↺ nimmt wieder die Farbe des Belags. Im Neon-Look bleibt der Boden Neon.
 - **Ansicht als Start des Raums**: Schalte **3D daneben** ein, dreh und zoom den Raum so, wie er sich zeigen soll, und tippe den Knopf. Tippst du den Raum später in 3D an, fliegt die Kamera genau dorthin – Blickwinkel, Zoom und Bildausschnitt. ↺ nimmt das zurück, dann wird der Raum wieder von oben gezeigt.
 - Die **ID** des Raums für die Karten-Option `room:` (antippen kopiert sie).
 - **Deckenhöhe**: leer = Raumhöhe der Etage. Mit eigener Höhe enden die Wände des Raums dort (außer ein Nachbarraum ist höher), und Deckenleuchten hängen an dieser Decke – etwa 2,5 m im Wohnraum neben einer 5 m hohen Garage auf derselben Etage.
@@ -295,9 +296,9 @@ Die **Arbeitsplatte** (Küche) ist eine freie Platte ohne Unterbau, für Lücken
 **Platzieren und bearbeiten:**
 
 - Einen Raum antippen, dann einen Eintrag wählen. Das Möbel erscheint im Raum.
-- **Ziehen** verschiebt es. In der Nähe einer Wand dreht es sich mit dem Rücken zur Wand und rastet bündig ein. **Alt** schiebt frei.
+- **Ziehen** verschiebt es. In der Nähe einer Wand dreht es sich mit dem Rücken zur Wand und rastet bündig ein. Kommt eine Seite bis auf wenige Zentimeter an ein Nachbarmöbel, rastet es auch dort ein: bündig daneben, ohne Spalt und ohne Überlappung, oder in einer Linie mit ihm (bei Möbeln, die gerade im Plan stehen). **Alt** schiebt frei.
 - Der **Griff vor dem Möbel** dreht es in 15°-Schritten, die **Ecken** ändern die Größe. Pack-Möbel ab den Packs von Oktober 2026 behalten dabei, was fest ist: Beine, Armlehnen, Platten und Griffe bleiben so dick wie sie sind, Sitzfläche und Korpus wachsen – ein auf 3 m gezogenes Sofa hat weiter 20 cm breite Armlehnen, ein höheres eine höhere Lehne.
-- Rechts stellst du Breite, Tiefe, Höhe, Drehung und **Höhe über Boden** ein. **Spiegeln** vertauscht links und rechts – das L-Sofa andersherum, der Schrank mit der Tür auf der anderen Seite; der Punkt steht auch im Rechtsklick-Menü und in der Möbelleiste der 3D-Ansicht. Mit der Höhe über Boden hängst du einen Netzwerkschrank oder ein Regal an die Wand oder stellst einen Trockner auf die Waschmaschine. Sie zählt immer vom Boden: Ein Oberschrank steht von sich aus auf 1,45 m, ein Wand-Fernseher mittig auf 1,3 m; du kannst beide höher oder tiefer setzen. **Höhe automatisch** setzt sie zurück. Außerhalb der Räume darf die Höhe auch unter 0 liegen (bis −5 m): Außentreppen hinunter zu einer tiefer liegenden Terrasse oder einem Lichtschacht.
+- Rechts stellst du Breite, Tiefe, Höhe, Drehung und **Höhe über Boden** ein. Ragt ein Möbel über die Schnitthöhe, erscheint der Haken **Im Schnitt ganz lassen**: Dann wird es in der Schnittansicht nicht mit den Wänden abgeschnitten – ein hoher Schrank oder eine Treppe bleibt ganz zu sehen. **Spiegeln** vertauscht links und rechts – das L-Sofa andersherum, der Schrank mit der Tür auf der anderen Seite; der Punkt steht auch im Rechtsklick-Menü und in der Möbelleiste der 3D-Ansicht. Mit der Höhe über Boden hängst du einen Netzwerkschrank oder ein Regal an die Wand oder stellst einen Trockner auf die Waschmaschine. Sie zählt immer vom Boden: Ein Oberschrank steht von sich aus auf 1,45 m, ein Wand-Fernseher mittig auf 1,3 m; du kannst beide höher oder tiefer setzen. **Höhe automatisch** setzt sie zurück. Außerhalb der Räume darf die Höhe auch unter 0 liegen (bis −5 m): Außentreppen hinunter zu einer tiefer liegenden Terrasse oder einem Lichtschacht.
 - **Zustand von:** Jedes Möbel kann eine Entität zeigen, die an, belegt oder zu Hause meldet – dann leuchtet seine Oberseite: das Bett mit Belegungsmatte, der Sessel, die Sauna. Eine zweite Entität beleuchtet die andere Hälfte (links/rechts, beim Hochbett unten/oben); stellst du die erste auf *keine*, rückt die zweite an ihre Stelle. Lampen, Energiegeräte und Bildschirme haben ihre eigenen Felder dafür.
 - **Nur zeigen, wenn …** (neu): Das Stück steht in 3D nur, solange eine Entität in einem Zustand ist – der Weihnachtsbaum, solange `input_boolean.weihnachten` an ist, die Gartendeko nur, wenn ein Saison-Sensor „summer“ meldet. Mehrere Zustände trennst du mit Komma, `<20` oder `>80` vergleicht eine Zahl, ein `!` davor dreht es um; leer heißt „on“. Ausgeblendet verschwinden auch sein Licht und sein Symbol. Im Editor bleibt das Stück immer sichtbar, solange es in 3D fehlt, ist es im Plan blass. So stellst du Deko einmal hin und schaltest sie jedes Jahr per Schalter oder Automation ein.
 - **🎨 Ausführung** (neu in 3.4): Eigene Farben für **Holz**, **Stoff** und **Fronten** – ein Sofa in Blau, ein Tisch in Nussbaum, eine Küche in Salbei. Zu sehen in den wohnlichen Stilen; die Neon-Looks färben jedes Möbel selbst. Es gilt für die eingebauten Möbel und alle Pack-Möbel, die aus diesen Teilen bestehen; **Standard** nimmt wieder die Farben des Stils. Seit 3.5.0 gibt es bei Schränken, Kommoden und Küchen zusätzlich **Korpus**: Solange du dort nichts wählst, färbt **Fronten** wie bisher den ganzen Schrank; mit einer eigenen Korpus-Farbe bekommen Seiten, Deckel und Boden diese Farbe und nur Türen und Schubladen die Frontfarbe. Arbeitsplatten nehmen die Holzfarbe, Pack-Leuchten ihre Gehäusefarbe (Pack-Updates ab 3.5.0). **Für alle gleichen im Plan** gibt allen Möbeln dieser Art dieselbe Ausführung.
@@ -399,7 +400,7 @@ Kameras platzierst du wie jedes Gerät. Danach:
 - **Montage:** Wand mit Blickrichtung oder Decke als Dome, der rundum schaut.
 - Im Plan zeigt ein **Kegel**, wohin die Kamera schaut. Der **Griff an der Spitze** dreht die Kamera und setzt zugleich die Reichweite.
 - **Sichtwinkel (°)**, **Reichweite (m)** und **Neigung nach unten (°)** stellst du auch als Zahl ein.
-- **Sichtkegel in 3D zeigen** lässt sich je Kamera abschalten. In 3D endet der Kegel an der ersten Wand: Eine Innenkamera sieht nicht durch die Wand in den Nachbarraum.
+- **Sichtkegel in 3D zeigen** lässt sich je Kamera abschalten. In 3D endet der Kegel an der ersten Wand: Eine Innenkamera sieht nicht durch die Wand in den Nachbarraum. Auf der Qualitätsstufe **Tablet**, die NeonPlan auf schwachen Geräten von selbst wählt, zeichnet die 3D-Ansicht keine Sichtkegel; mit **Hoch** (⚙ → Qualität) erscheinen sie wieder.
 
 In 3D hängt die Kamera als kleines Modell an der Wand oder Decke, ihr Sichtfeld liegt als Kegel auf dem Boden. Meldet ein Bewegungs- oder Präsenzsensor der Kamera Bewegung, wird der Kegel rot.
 
@@ -449,6 +450,8 @@ Mit **Draußen → Außen** ziehst du Rasen, Terrasse, Weg, Einfahrt, Beet, Heck
 - Oben in der 3D-Hälfte schaltest du zwischen **Wände hoch** und **Schnitt**. Daneben steht **Effekte**: aus = kein Wetter, keine Sonne, keine Haustiere und kein Geist in der 3D-Hälfte, ein ruhiges Fenster zum Zeichnen. **Namen** (seit 3.2) blendet die Raumnamen in der 3D-Hälfte aus, wenn sie bei vielen Räumen die Sicht verstellen. Das Gerät merkt sich beide Schalter; die eigentliche 3D-Ansicht bleibt davon unberührt.
 - Ein Möbel oder Gerät kannst du auch in der 3D-Hälfte antippen und ziehen. Unten erscheint dann eine Leiste mit Breite, Tiefe, Höhe, Höhe über Boden, Drehung und Löschen.
 - Ohne Stecknadel klappt die Seitenleiste neben der 3D-Ansicht ein, sobald du dort etwas antippst, und öffnet sich über der 3D-Hälfte; **‹** am rechten Rand holt sie zurück. Mit **📌 Angeheftet** bleibt sie daneben stehen und klappt nur mit **Einklappen** ein.
+
+**3D in eigenem Fenster (neu in 4.2):** Mit zwei Bildschirmen öffnet **3D in eigenem Fenster** (am selben Ort wie **3D daneben**) die 3D-Ansicht in einem eigenen Browserfenster. Zieh es auf den zweiten Bildschirm und tippe unten rechts **Vollbild**. Das Fenster zeigt nur das Haus, ohne die Seitenleiste von Home Assistant; daneben schaltest du zwischen **Wände hoch** und **Schnitt** um. Der Editor hat dann die ganze Breite für den Plan, und jede Änderung erscheint im 3D-Fenster sofort, noch bevor du speicherst. Was du im Plan wählst, ist dort markiert; die Kamera bleibt, wo du sie hingedreht hast. Möbel und Geräte kannst du auch im 3D-Fenster antippen und ziehen. Schließt du den Editor, bleibt das Fenster mit dem letzten Stand stehen. Blockiert der Browser das Fenster, erlaube Pop-ups für Home Assistant.
 
 ### 4.19 Dach
 
@@ -573,7 +576,7 @@ Eine Installation kann mehrere Grundrisse haben: das Haus, die Garage, das Garte
 - **Verwalten:** In derselben Liste änderst du den Namen, wählst ein Symbol (🏠 🏡 🏢 🏖️ …), sortierst mit ↑ ↓ und öffnest mit **Öffnen**. 🗑 legt einen Grundriss in den **Papierkorb**: Er bleibt 30 Tage wiederherstellbar, erst dann wird er gelöscht. Der erste Grundriss lässt sich nicht löschen. Neben jedem Grundriss steht seine ID für die Dashboard-Karte.
 - **Alle Grundrisse:** In der Auswahl zeigt **▦ Alle Grundrisse** eine Kachel pro Grundriss mit den Lichtern, die an sind, offenen Fenstern und Türen, der Temperatur und Warnungen. Ein Tipp öffnet ihn.
 - **Warnungen von überall:** Meldet der Wassermelder im Gartenhaus etwas, während das Haus offen ist, erscheint oben „Gartenhaus: Werkstatt · Wasser …“ mit **Ansehen**. Das springt direkt in den Raum. Am Knopf der Auswahl steht die Zahl der Warnungen.
-- **Das Grundstück:** Unter ⚙ → 🏘 Grundrisse → **Grundstück** stellst du die anderen Gebäude neben das Haus: Haken setzen, in der Draufsicht an ihren Platz ziehen (Raster 0,5 m), mit ↺ ↻ in 15°-Schritten oder mit **90°** drehen. Ohne Haken steht ein Grundriss woanders, etwa die Ferienwohnung. Dann zeigt **🏘 Grundstück** in der Auswahl alle Gebäude zusammen in 3D, mit Licht, Geräten und Warnungen. Ein Tipp auf einen Raum eines Nebengebäudes öffnet dessen Grundriss in diesem Raum. Die Grundstücks-Ansicht ist zum Ansehen und Bedienen da; bearbeitet wird jeder Grundriss für sich. Jedes Gebäude bringt sein eigenes Dach mit.
+- **Das Grundstück:** Unter ⚙ → 🏘 Grundrisse → **Grundstück** stellst du die anderen Gebäude neben das Haus: Haken setzen, in der Draufsicht an ihren Platz ziehen (Raster 0,5 m), mit ↺ ↻ in 15°-Schritten oder mit **90°** drehen. Ohne Haken steht ein Grundriss woanders, etwa die Ferienwohnung. Dann zeigt **🏘 Grundstück** in der Auswahl alle Gebäude zusammen in 3D, mit Licht, Geräten und Warnungen. Ein Tipp auf einen Raum eines Nebengebäudes öffnet dessen Grundriss in diesem Raum. Die Grundstücks-Ansicht ist zum Ansehen und Bedienen da; bearbeitet wird jeder Grundriss für sich. Jedes Gebäude bringt sein eigenes Dach mit. Das Panel merkt sich auf jedem Gerät, was zuletzt zu sehen war, auch das Grundstück (seit 4.2). In der Handy-Ansicht wählst du Grundrisse und Grundstück unter **Mehr**.
 - **Live Presence** arbeitet mit einem Grundriss. Welchem, wählst du unten in der Liste.
 - **Durchsagen** finden Räume in allen Grundrissen. Ohne Raum gehen sie an die Grundrisse auf dem Grundstück, mit **Grundriss** (`plan:`) nur an einen.
 
@@ -594,9 +597,10 @@ Unter **⚙ Einstellungen → 🗺 Umgebung** holt NeonPlan die Nachbarschaft de
 - Passt es nicht ganz, drehst du die Karte unter **Ausrichten** in Schritten von 90° oder 1° und schiebst sie mit den Pfeilen um 50 cm. Das Haus bleibt dabei stehen, die Karte dreht sich darum. Als dein Haus gilt danach das Haus der Karte, das unter deinem Plan liegt; hat NeonPlan ein Nachbarhaus für deins gehalten (dein Standort liegt auf keinem Haus der Karte), erscheint es wieder, sobald du die Karte davon wegschiebst. **Neu ausrichten** legt sie wieder automatisch an.
 - Die **Nachbarhäuser werfen ihre Schatten** in deinen Garten, solange **Sonnenbahn und Hausschatten** an ist (siehe 5.7), in der Ansicht **Alle Etagen** und nicht auf der Stufe **Tablet**.
 - **In 3D zeigen** blendet die Umgebung aus und ein, **Entfernen** löscht sie aus dem Plan. Raumkarten zeigen nur ihre Räume, ohne Umgebung.
-- Unter **Häuser ein- und ausblenden** zeigt eine kleine Karte dein Haus und die Häuser drumherum. Tippst du ein Haus an, wird es aus- oder wieder eingeblendet (gelb gestrichelt = ausgeblendet). Gebäude der Karte, die zum größten Teil auf dem stehen, was du selbst gezeichnet hast, blendet NeonPlan selbst aus: auf deinen Räumen (auch auf einer eigenen Etage für den Garten), unter deinen Dachabschnitten (ein Carport, ein Gartenhaus) oder auf einer Pergola – etwa eine Garage, die auf der Karte ein eigenes Gebäude ist. Seit 3.3.1 zeigt der Grundriss die Karte auf jeder Etage in Höhe des Erdgeschosses.
+- Unter **Häuser ein- und ausblenden** zeigt eine kleine Karte dein Haus und die Häuser drumherum. Tippst du ein Haus an, wird es aus- oder wieder eingeblendet (gelb gestrichelt = ausgeblendet). Gebäude der Karte, die zum größten Teil auf dem stehen, was du selbst gezeichnet hast, blendet NeonPlan selbst aus: auf deinen Räumen (auch auf einer eigenen Etage für den Garten), unter deinen Dachabschnitten (ein Carport, ein Gartenhaus) oder auf einer Pergola – etwa eine Garage, die auf der Karte ein eigenes Gebäude ist. **Reihenhaus:** Die Karte führt die ganze Reihe oft als ein einziges Gebäude; NeonPlan hält sie dann für dein Haus und blendet sie aus. Tippe sie in der kleinen Karte an – seit 4.0.2 stehen dann die Häuser der Nachbarn links und rechts neben deinem, dein eigenes bleibt frei. Seit 3.3.1 zeigt der Grundriss die Karte auf jeder Etage in Höhe des Erdgeschosses.
 - **Nachbarhäuser nur als Grundriss** zeigt die Häuser der Nachbarn flach als Umriss auf dem Boden statt als Block; sie werfen dann keine Schatten.
 - **Nachbarhäuser mit Satteldach** gibt den Häusern der Nachbarn ein einfaches Dach mit dem First entlang ihrer längeren Seite statt einer flachen Oberseite. Die Höhe aus der Karte ist dann der First. Hallen, Wohnblöcke und verwinkelte Gebäude bleiben Blöcke. Die Karte kennt nur Umriss und Höhe; wie das Dach wirklich aussieht, weiß sie nicht.
+- **Der Boden zwischen Straßen und Wiesen** (seit 4.0.2): In den wohnlichen Stilen liegt unter der ganzen Karte ein schlichter Boden, damit dort, wo die Karte keine Fläche kennt, nicht der Himmel durchscheint. Ausgespart bleibt, was dein Plan unter der Erde zeichnet – ein Pool, eine abgesenkte Einfahrt, eine ausgeschnittene Fläche, die Etagen darunter. Die Neon-Looks behalten ihr Raster.
 - **Höhe der Umgebung (m)** verschiebt die ganze Karte nach oben (+) oder unten (−) – für eine Straße, die höher oder tiefer liegt als das Erdgeschoss (Hanglage, schräge Einfahrt). Standard 0.
 
 Unten rechts in der 3D-Ansicht steht „© OpenStreetMap“: Die Kartendaten stammen von den OpenStreetMap-Mitwirkenden und stehen unter der Open Database Licence.
@@ -843,7 +847,7 @@ data:
 
 **„da“ – der angetippte Raum.** Hast du in der 3D-Ansicht einen Raum geöffnet, meint „da“ diesen Raum: Auf dem Küchentablet ins Wohnzimmer getippt, dann „Mach da das Licht aus“ oder „Fernseher da aus“. „hier“ bleibt der Raum des Tablets.
 
-**Saugen und „Alles aus“ pro Raum.** Im Editor hat jeder Raum das Feld **Reinigung (Saugroboter)**: das Skript oder den Knopf, der deinen Roboter in diesen Raum schickt (die Raumreinigung deiner Roboter-Integration, z. B. ein Skript mit den Raum-Segmenten). Dann zeigt das Raumfenster **🧹 Saugen**, und per Sprache gehen „Saug hier“, „Saug die Küche“ oder „Saug da“. **⏻ Alles aus** im Raumfenster und per Sprache („Alles aus“, „Mach da alles aus“, „Alles aus in der Küche“) schaltet die Lichter und Ventilatoren des Raums aus, den Fernseher ab und hält laufende Lautsprecher an. Schaltsteckdosen nur, wenn im Plan eine Lampe daran hängt, damit nie der Kühlschrank ausgeht.
+**Saugen und „Alles aus“ pro Raum.** Im Editor hat jeder Raum das Feld **Reinigung (Saugroboter)**: das Skript oder den Knopf, der deinen Roboter in diesen Raum schickt (die Raumreinigung deiner Roboter-Integration, z. B. ein Skript mit den Raum-Segmenten). Seit 4.2 geht auch der Roboter selbst, wenn er in Home Assistant nach Bereichen saugt (seine Räume sind in Home Assistant den Bereichen zugeordnet): Er reinigt dann den Bereich des Raums. Ist einem Bereich ein Roboter zugeordnet und das Feld noch leer, schlägt der Editor ihn mit einem Knopf vor; eine schon getroffene Wahl ändert er nie. Dann zeigt das Raumfenster **🧹 Saugen**, und per Sprache gehen „Saug hier“, „Saug die Küche“ oder „Saug da“. **⏻ Alles aus** im Raumfenster und per Sprache („Alles aus“, „Mach da alles aus“, „Alles aus in der Küche“) schaltet die Lichter und Ventilatoren des Raums aus, den Fernseher ab und hält laufende Lautsprecher an. Schaltsteckdosen nur, wenn im Plan eine Lampe daran hängt, damit nie der Kühlschrank ausgeht.
 
 **Testen:** Im Abschnitt **🎙️ Sprachsteuerung** startet **🎙️ Mikrofon testen** eine Probe. Sie prüft der Reihe nach https, Mikrofon, Pegel und Assist. Sie zeigt auch, welchen Raum ein gesprochener Satz öffnen würde, und schaltet dabei nichts. Steht irgendwo ein ✖, steht daneben, was zu tun ist.
 
@@ -949,9 +953,9 @@ Den ESP32 kannst du danach weiterverwenden, am besten als ESPHome-Bluetooth-Prox
 | **Gestaltet** | Synthwave, Architekturmodell, Pastell, Warm / Holz & Papier |
 | **Eigene Stile** | Was du selbst angelegt hast (unten) |
 
-Lichter, offene Fenster und aktive Geräte behalten in jedem Stil ihre Signalfarbe, damit du auf einen Blick siehst, was los ist. Wandfarben und Fassade zeigen nur die wohnlichen Stile (siehe [4.4](#44-wände)).
+Lichter, offene Fenster und aktive Geräte behalten in jedem Stil ihre Signalfarbe, damit du auf einen Blick siehst, was los ist. Wandfarben, Bodenfarben, Fassade und Dach zeigen nur die wohnlichen Stile (siehe [4.4](#44-wände)).
 
-**Die Stile im Editor.** **⚙ Einstellungen → 🎨 Stile** zeigt oben das Haus groß im gewählten Stil, darunter jeden Stil als Kachel. **In „3D daneben“ zeigen** übernimmt ihn in die 3D-Ansicht neben dem Plan; dafür steht dort auch eine Stil-Auswahl neben **Effekte**. **Fassade** setzt die Farbe der Außenwände in den wohnlichen Stilen.
+**Die Stile im Editor.** **⚙ Einstellungen → 🎨 Stile** zeigt oben das Haus groß im gewählten Stil, darunter jeden Stil als Kachel. **In „3D daneben“ zeigen** übernimmt ihn in die 3D-Ansicht neben dem Plan; dafür steht dort auch eine Stil-Auswahl neben **Effekte**. **Fassade** setzt die Farbe der Außenwände und Giebel in den wohnlichen Stilen, **Dach** die Farbe des Dachs (neu; ohne eigene Farbe bleibt es schiefergrau).
 
 **Eigene Stile.** **＋ Als eigenen Stil anlegen** macht aus jedem Stil eine Kopie mit allen Einstellungen: Name, **Echte Materialien** oder eine eigene Farbpalette (Linien, dunkle und helle Flächen, Farbanteil, Grundhelligkeit, Kontrast), **Dunkler Stil – Linien leuchten**, **Abendstimmung**, **Bodenstruktur**, **Licht nach Richtung**, **Raumecken**, **Kontaktschatten unter Möbeln**, **Aktive Geräte farbig** und der Hintergrund oben und unten. Jede Änderung siehst du sofort im großen Bild. Eigene Stile stehen danach in jeder Stil-Liste (Ansicht, Karte, Vorlagen) und hören auf ihren Namen in der Sprachsteuerung.
 
@@ -1386,6 +1390,8 @@ Die mittlere Kachelreihe zeigt die Pro-Erweiterungen. Aktive tragen ein ✓, ges
 
 **Passt zu deinem Zuhause** (neu in 3.4): Erweiterungen, die zu deinem Home Assistant passen, stehen vorn mit einem kleinen Hinweis – Kamera-Cockpit bei Kameras („📷 3“), Energie Pro bei einem PV- oder Netzsensor, Klang & Kino bei Mediaplayern, Auto Pro bei einer Wallbox oder einem Stellplatz, Wetter draußen bei einer Wetter-Entität, Haushalt Pro bei Müllabfuhr-Sensoren. Das prüft nur dein Browser; es wird nichts gesendet.
 
+**7 Tage alle Erweiterungen testen** (neu in 4.1): Mit einem Kundenkonto (Shop-Verbindung) steht oben auf der Seite **„7 Tage alle Erweiterungen kostenlos testen“** – auch wenn du schon etwas gekauft hast. **Test starten** installiert alle Pro-Erweiterungen und Module, die du noch nicht hast, für 7 Tage; was du gekauft hast, bleibt davon unberührt; Module laufen wie immer erst, wenn du sie unter **Module** freigegeben hast. Die Baukästen der Möbelwerkstatt gibt es im Test nur als Vorschau (bauen und ansehen, nicht speichern oder aufstellen), Möbel-Packs sind nicht dabei. Es braucht keine Zahlungsdaten, und es wird nichts abgebucht: Nach 7 Tagen verschwinden die Test-Erweiterungen von selbst, deine Einstellungen und alles im Plan bleiben. Während des Tests zeigt die Seite, wie viele Tage noch bleiben, und ein Abzeichen **Test** an jeder Erweiterung aus dem Test; zwei Tage vor dem Ende und nach dem Ende erscheint je einmal ein kurzer Hinweis. Den Test gibt es einmal pro Konto und pro Installation. Tippst du auf eine gesperrte Pro-Funktion, bietet NeonPlan den Test zuerst an. Die Karte erscheint mit der Antwort des Shops – sofort mit **Jetzt prüfen** neben deinem Schlüssel; ohne eingetragenen Schlüssel wird der Test nicht angezeigt (der Kasten *Kostenloses Kundenkonto* weist darauf hin).
+
 **Ohne Lizenzschlüssel** zeigt die Seite oben, was ein **kostenloses Kundenkonto** bringt (die Fun-Packs, die Gratis-Module und mit dem Newsletter vier Schnupper-Packs), mit einem Knopf zum Anlegen. Kaufen musst du dafür nichts.
 
 ### 7.3 Möbel-Packs
@@ -1471,7 +1477,84 @@ Module heute:
 |---|---|---|
 | **Das Haus antwortet** | beantwortet gesprochene Fragen – „Was ist offen?“, „Wie ist das Wetter?“, „Guten Morgen“ … (5.10) | kostenlos |
 | **Durchsagen** (ab NeonPlan 2.0.7) | Raum antippen, **📢 Durchsage**, „Essen ist fertig!“ antippen – und der Lautsprecher in dem Raum sagt es. Fertige Sätze (in ⚙ Einstellungen → Durchsagen: ✕ nimmt einen heraus, unten kommen eigene dazu, „Fertige Sätze zurückholen“ stellt die Vorgaben wieder her), eigener Text oder ins 🎙 Mikrofon gesprochen (braucht HTTPS und eine Sprach-Pipeline mit Spracherkennung, wie die Sprachsteuerung). Aus dem Zentral-Menü an **alle Räume**, an **eine Etage** oder nur dorthin, **wo gerade jemand ist** (Ortung, Präsenz- und Bewegungsmelder). Im Raumformular (Editor) hat jeder Raum eine **🌙 Ruhezeit** (etwa Kinderzimmer ab 20 Uhr bis 7 Uhr): Durchsagen an mehrere Räume lassen ihn dann aus, eine Durchsage nur an diesen Raum geht trotzdem raus. Dort stehen auch **eigene Sätze für den Raum**, die im Raum ganz oben erscheinen. Eigene Texte, die du zuletzt getippt hast, kommen als **↻** zum erneuten Senden. Welcher Lautsprecher spricht: der im Raumformular unter **📢 Durchsagen über** gewählte, sonst ein Lautsprecher, der im Plan im Raum steht – nur wenn dort keiner steht, einer aus dem Bereich des Raums (Fernseher und nicht erreichbare Geräte nie von selbst), sonst der Standard-Lautsprecher aus ⚙ Einstellungen. Ein **Außenbereich mit Home-Assistant-Bereich** (etwa die Terrasse) zählt seit 2.0.11 wie ein Raum: Der Lautsprecher dort bekommt Durchsagen und seinen 📢-Knopf. Pro Raum spricht ein Lautsprecher – stehen zwei im Raum, wählst du im Raumformular, welcher. Echos (Alexa Media Player oder seit 2.0.11 die Home-Assistant-Integration **Alexa Devices**) und Sprach-Satelliten wie der Home Assistant Voice PE machen eine echte Durchsage mit Gong; andere Lautsprecher sprechen über die Sprachausgabe (TTS) von Home Assistant, mit chime_tts auch mit Gong; Lautsprecher, die Durchsagen können (z. B. Sonos), machen die Musik dafür leiser und spielen danach weiter. Die Lautstärke bleibt, wie sie ist. Der Lautsprecher leuchtet im Plan kurz auf, und in der 3D-Ansicht zeigt **🔊** über ihm, wo es gerade spricht. Mit **📢 auch direkt im Raum zeigen** (⚙ Einstellungen → Durchsagen) leuchtet in der 3D-Ansicht der Etage über dem Lautsprecher jedes Raums ein 📢-Knopf – ein Tipp öffnet sofort die Sätze. **Aus Automationen** (ab NeonPlan 2.0.9): Die Aktion **NeonPlan 3D: Durchsage** (`neonplan3d.announce`) sagt eine Nachricht mit denselben Einstellungen – etwa wenn es klingelt –, auch wenn keine NeonPlan-Seite offen ist; ohne Raum an alle Räume, mit **Räume** an die genannten, mit **Etage** an eine Etage; mehrere Räume lassen die mit Ruhezeit aus. Mit **Auf NeonPlan-Bildschirmen** spricht jeder offene NeonPlan-Bildschirm die Nachricht selbst – mit Gong – und zeigt sie groß an; mit **Bildschirme** nur die mit diesen Bildschirmnamen. So wird auch ein altes Wand-Tablet zum Durchsage-Lautsprecher. Dafür braucht Home Assistant eine Sprach-Pipeline mit Sprachausgabe; Browser spielen Ton erst nach dem ersten Tippen auf die Seite – in Fully Kiosk unter Webinhalt-Einstellungen **Autoplay Audio** einschalten. Ein Wand-Tablet mit Fully Kiosk kann selbst Lautsprecher sein: den Media Player der Fully-Kiosk-Integration im Raumformular unter **📢 Durchsagen über** wählen | 3,90 €, im Supporter-Pass |
-| **Fenster-Wächter** | warnt, wenn ein Fenster bei Kälte (unter 12 °C draußen) länger als 20 Minuten offen steht oder die Heizung bei offenem Fenster läuft (10 Minuten): Der Raum pulst, die Warnleiste nennt Fenster und Zeit; „Welche Fenster sind zu lange offen?“ fliegt sie ab. Ruhe in der Nacht (ab Release 3): Legst du in Home Assistant einen Helfer (Schalter) `input_boolean.fensterwaechter_ruhe` an, warnt er nicht, solange der an ist – etwa per Automation nachts oder wenn die Rollläden unten sind | kostenlos |
+| **Fenster-Wächter** | warnt, wenn ein Fenster bei Kälte (unter 12 °C draußen) länger als 20 Minuten offen steht oder die Heizung bei offenem Fenster läuft (10 Minuten): Der Raum pulst, die Warnleiste nennt Fenster und Zeit; „Welche Fenster sind zu lange offen?“ fliegt sie ab. Ruhe in der Nacht (ab Release 3): Legst du in Home Assistant einen Helfer (Schalter) `input_boolean.fensterwaechter_ruhe` an, warnt er nicht, solange der an ist – etwa per Automation nachts oder wenn die Rollläden unten sind. Ab Release 4 lässt sich jede der beiden Warnungen in den Einstellungen des Moduls einzeln abschalten, und mit NeonPlan 4.1.2 zählen nur Fenster nach draußen: Ein Fenster oder eine Hebeschiebetür zwischen zwei Räumen (etwa zum Wintergarten) warnt nicht | kostenlos |
+
+### 7.6 Möbelwerkstatt (Supporter-Beta)
+
+In der **Möbelwerkstatt** baust du Möbel selbst zusammen, statt ein fertiges aus der Möbelliste zu nehmen. Es gibt zwei Baukästen, beide Module (7.5): den **Treppen-Baukasten** und den **Küchen-Baukasten**. Dazu kommt seit 4.3 **Eigene Modelle**: eigene 3D-Modelle als GLB-Datei (weiter unten). Die Baukästen gibt es nur mit dem Supporter-Pass; der Küchen-Baukasten ist noch eine Beta.
+
+**So baust du eine Treppe:**
+
+1. **Werkstatt öffnen:** **⚙ Einstellungen → Erweiterungen → Möbelwerkstatt: Treppen**, oder in der Möbelliste unter **Meine Möbel → Neue Treppe bauen**.
+2. **Anlegen:** Unter **Vorlage für neue Treppen** eine Form wählen – gerade, L- oder U-Form, mit Podest oder gewendelt, S-Form, Raumspartreppe oder **Spindeltreppe** – und **Neue Treppe anlegen**.
+3. **Einstellen:** Links steht die Treppe in 3D, zum Drehen und Zoomen; sie bleibt stehen, während du rechts änderst. Einstellbar sind Stufen, Breite und Auftritt (bei mehreren Läufen auch je Lauf), Wendungen, offene oder geschlossene Bauart, Unterseite, Wangen, Geländer links und rechts (Holz, Stäbe, Glas, Brüstung), Handlauf an der Wand und Farben. Eine Spindeltreppe hat stattdessen Durchmesser, Drehwinkel, Drehrichtung und Säule; ihr Geländer steht außen. Jede Änderung ist sofort gespeichert. Passt etwas nicht zusammen (zu steil, zu wenig Kopfhöhe, zu schmal), steht in einem Satz, warum – die Treppe bleibt dann, wie sie zuletzt gepasst hat.
+4. **In den Plan:** **In den Plan setzen**, oder in der Möbelliste unter **Meine Möbel** die Karte der Treppe antippen. Sie kommt in die Mitte des gewählten Raums auf der offenen Etage; die Höhe folgt dem Geschoss, und die Öffnung im Boden darüber entsteht von selbst.
+
+**Mehrmals einsetzen und ändern:** Eine Treppe aus der Werkstatt lässt sich mehrmals einsetzen. Eine Änderung in der Werkstatt gilt für alle Exemplare im Plan; jedes passt seine Höhe an sein Geschoss an. Für eine Abwandlung: **Als Kopie speichern**. Im Plan zeigt eine solche Treppe **In der Werkstatt öffnen**; verschieben und drehen geht wie bei jedem Möbel. Eine Treppe, die vor der Werkstatt eingefügt wurde, hat den Knopf **In die Möbelwerkstatt übernehmen**. **Aus der Werkstatt löschen** lässt eingesetzte Treppen im Plan stehen.
+
+**Gut zu wissen:** Die Werkstatt-Treppen gehören zum jeweiligen Plan. Kleine Spindeltreppen sind von Natur aus steil; unter etwa 1,6 m Durchmesser erscheint oft der Hinweis auf ein knappes Schrittmaß. Treppen aus der Werkstatt bleiben auf jedem Gerät sichtbar, auch dort, wo das Modul nicht installiert ist.
+
+**So baust du eine Küche (Beta):**
+
+1. **Werkstatt öffnen:** **⚙ Einstellungen → Erweiterungen → Möbelwerkstatt: Küche**. Eine Vorlage wählen – Zeile, L- oder U-Küche, mit oder ohne Insel – und **Neue Küche anlegen**. Der Baukasten macht daraus einen **Vorschlag** mit Spüle, Kochfeld, Geschirrspüler, Hoch- und Hängeschränken.
+2. **Schrank für Schrank:** Unter **Schränke** steht jede Küchenzeile von vorn, wie in der Wandansicht des Editors (Reiter Hauptzeile, Schenkel, Insel), mit den Breiten in cm. Einen Schrank antippen, dann Typ, Breite, Front, Frontfarbe und Griff ändern, ihn verschieben, verdoppeln oder löschen, oder links oder rechts davon einen neuen einsetzen. Rund 30 Schranktypen in üblichen Breiten von 15 bis 120 cm: Unterschränke, Auszüge, Schubkästen, Eckschränke, Spülen- und Kochfeldschrank, Herdumbau, Geschirrspüler, Waschmaschine, Regal, Blende; Hochschränke für Kühlschrank, Backofen und Vorrat; Hängeschränke mit Tür, Klappe oder Glas und drei Arten Dunstabzug. Freie Stellen lassen sich auffüllen oder mit einer Blende schließen. Passt etwas nicht, steht da, wie viele Zentimeter fehlen – die Küche bleibt dann, wie sie war.
+3. **Aussehen:** Fronten (glatt oder mit Rahmen), Griffe und Farben für Fronten, Korpus, Arbeitsplatte, Sockel und Griffe gelten für die ganze Küche; jeder Schrank kann eigene haben. Oben links in der Vorschau stellst du den Stil um, etwa auf **Wohnlich**, um die Farben zu sehen – in Neon zeigt NeonPlan Möbel in den Farben des Stils.
+4. **In den Plan:** den Raum wählen und **In den Plan setzen**. Die Küche stellt sich an die passende Wand, vor keine Tür; vor Fenstern lässt der Vorschlag die Hängeschränke weg, die Spüle steht gern darunter.
+5. **Kochfeld:** Unter **Gerät** den Herd verknüpfen, dann glühen die Kochzonen, solange er kocht.
+
+**Gut zu wissen:** Wie bei der Treppe gilt eine Änderung in der Werkstatt für alle Exemplare im Plan. Hinweise sagen, wenn etwas unpraktisch ist (Kochfeld in der Ecke, Hängeschrank über dem Kochfeld, Geschirrspüler weit von der Spüle, Gang an der Insel zu schmal). Eine Küche hat höchstens 400 Teile; sehr große Küchen werden zuerst vereinfacht.
+
+#### Eigene Modelle (Beta)
+
+![Eigene Modelle in der Möbelwerkstatt](images/release-4.3-own-models-de.jpg)
+
+Mit „Eigene Modelle“ stellst du ein eigenes 3D-Modell als Möbel in deinen Plan: das Sofa, das du wirklich hast, den Billardtisch, die Stehlampe. Du brauchst es als **GLB-Datei** (binäres glTF). Solche Dateien gibt es zum Beispiel bei Sketchfab, Poly Pizza oder im Kenney Furniture Kit, und Blender speichert sie über Datei → Exportieren → glTF 2.0 (Format „glTF Binary (.glb)“).
+
+Das Modul gehört zur Möbelwerkstatt und ist im Supporter-Pass enthalten. Es braucht NeonPlan 4.3.0 oder neuer.
+
+**So geht's**
+
+1. **⚙ Einstellungen → Erweiterungen → Möbelwerkstatt: Eigene Modelle**.
+2. **GLB-Datei wählen.** Nach ein paar Sekunden steht das Modell in der Vorschau.
+3. Fragt die Seite **„Wie groß ist das Möbel wirklich?“**, trag die längste Seite in Zentimetern ein und drück „Übernehmen“. Das passiert bei Dateien, die keine echten Maße nennen.
+4. Liegt das Modell auf der Seite oder schaut es in die falsche Richtung: **Vierteldrehung** und **Kippen**.
+5. **In den Plan stellen** und in einen Raum tippen. Ab da ist es ein Möbel wie jedes andere: verschieben, drehen, Größe ändern, an die Wand hängen.
+6. **Möbel speichern** bringt dich zurück zur Übersicht. Dort stehen alle deine Modelle unter **Meine Modelle**; ein Tipp auf eines öffnet es wieder zum Ändern. Jede Änderung wird sofort gespeichert.
+
+Das Modell steht danach auch in der Möbel-Bibliothek unter **Meine Möbel**.
+
+**Was NeonPlan aus der Datei macht**
+
+NeonPlan soll auch auf einem alten Wand-Tablet flüssig laufen. Deshalb wird jedes Modell beim Laden vereinfacht:
+
+- **Feinheit beim Laden:** „Grob“ (rund 1.500 Dreiecke), „Mittel“ (3.000) oder „Fein“ (6.000). Stell die Stufe ein, bevor du die Datei wählst. „Mittel“ reicht für die meisten Möbel.
+- **Farben:** Bilder auf den Flächen (Texturen) werden nicht gezeichnet. Jede Fläche bekommt die Farbe, die ihr Bild an dieser Stelle hat. Daraus werden höchstens acht Farben. Ein Muster, das vielfach über das Möbel läuft (Stoff, Holzmaserung), wird zu einer Farbe.
+- **Kanten:** NeonPlan zieht Linien an den Knicken des Modells, wie bei den eingebauten Möbeln.
+
+Das fertige Modell liegt in deinem Plan, nicht die Datei. Auf den anderen Geräten (Wand-Tablet, Handy) muss dafür nichts installiert sein.
+
+**Anpassen**
+
+- **Größe:** Breite, Tiefe und Höhe in Zentimetern. Mit „Seitenverhältnis beibehalten“ gehen die anderen Maße mit.
+- **Farben:** Jede Farbe kannst du ändern oder deinem Stil folgen lassen (Holz, Stoff, Metall …). Dann passt sich das Möbel an, wenn du den Stil wechselst.
+- **Kanten zeichnen:** aus, wenn die Linien bei einem sehr runden Modell unruhig wirken.
+- **Flächen von beiden Seiten zeigen:** hilft, wenn Flächen fehlen oder man durch das Modell hindurchsieht. Es verdoppelt die Dreiecke.
+- **Andere Datei laden:** ersetzt die Form. Alle Exemplare im Plan ändern sich mit.
+- **Kopie anlegen** und **Modell löschen:** Ein gelöschtes Modell lässt seine Exemplare im Plan stehen.
+
+**Grenzen**
+
+- Nur **.glb**. Eine .gltf mit Einzeldateien bitte vorher als .glb speichern.
+- Dateien bis 100 MB und 1,5 Millionen Dreiecke.
+- Dateien mit **Draco-Kompression** werden abgelehnt (ohne Kompression speichern). Meshopt-Kompression wird gelesen.
+- Keine Animationen, keine beweglichen Teile, kein Leuchten mit einer Lampe.
+- Bis zu 40 Modelle je Plan.
+- Auf einem alten Wand-Tablet lieber wenige Modelle in „Mittel“ oder mehrere in „Grob“.
+- NeonPlan Print druckt ein eigenes Modell als einfachen Klotz, nicht in seiner Form.
+
+**Wichtig:** Fremde Modelle können wir nicht reparieren. Was die Datei nicht hergibt, zeigt auch NeonPlan nicht. Achte bei Modellen aus dem Netz auf die Lizenz der Datei.
+
+Das Modul ist eine Beta. Fehler bitte als GitHub-Issue melden, am besten mit der Datei oder einem Link dazu.
 
 ## 8. Die Dashboard-Karte
 
@@ -1545,12 +1628,19 @@ accent: "#ff8a00"       # eigene Akzentfarbe (Linien im Neon-Look, Knöpfe, Pins
 markers: important      # none | room | important | all
 marker_size: normal     # small | normal | large
 marker_names: false     # true: Geräte mit eigenem Namen zeigen ihn unter dem Symbol
+view_only: false        # seit 4.0.3, true: nur ansehen – die Karte zeigt alles, schaltet aber nichts (gegen versehentliches Tippen am Wandtablet); das Raumfenster zeigt seine Bedienung gesperrt
 central: true           # der Stern mit dem Zentral-Menü (alle Lichter, Rollläden, Favoriten)
 buttons:                # eigene Knöpfe nur für diese Karte (ersetzen die aus dem Editor)
   - label: Rollos
     icon: window-shutter
     action: fire_dom_event   # navigate | more_info | service | fire_dom_event
     data: { browser_mod: { service: browser_mod.popup, data: { title: Rollos, content: { type: "custom:meine-rollo-karte" } } } }
+device_actions:         # seit 4.2: eigenes Antippen (tap) und langes Drücken (hold) pro Gerät; weggelassen = wie immer
+  media_player.tv:
+    tap: { action: navigate, target: /lovelace/fernbedienung }
+    hold: { action: more_info }        # ohne target: das Gerät selbst
+  light.flur:
+    tap: { action: none }              # Antippen tut nichts (Wischen dimmt weiter)
 heatmap: none           # none | temperature | humidity | co2 | values (Zahlen an den Raumnamen)
 room_panel: true        # Raum antippen öffnet das Raumfenster
 room_names: true
@@ -1577,6 +1667,7 @@ roof: true              # false: Haus ganz ohne Dach zeigen
 roof_fade: true         # false: Dach bleibt beim Heranzoomen auf dem Haus
 plain: false            # true: nur Grundriss – Wände, Türen, Fenster und Treppen ohne Möbel
 start_view: { theta: 0.8, phi: 1.0, radius: 20 }   # eigene Startansicht dieser Karte; die Zeile steht im Editor unter Startansicht (weglassen = die des Plans)
+start_view_portrait: { theta: 2.4, phi: 1.0, radius: 24 }   # seit 4.0.2: zweite Startansicht für den hochkant gehaltenen Bildschirm; beim Drehen des Tablets geht die Hausansicht auf die passende (weglassen = start_view)
 idle_return: 0          # Sekunden ohne Berührung bis zur Startansicht
 night: "off"            # off | sun | "22:00-06:00"
 idle_orbit: false
@@ -1646,7 +1737,7 @@ Das normale Backup von Home Assistant sichert NeonPlan 3D ebenfalls vollständig
 - Die Zeitreise liest den Verlauf aus dem Recorder von Home Assistant, nur für die Geräte des Plans. Personen und ihre Tracker liest sie nie.
 - Die **Ortung** wertet die Bluetooth-Signale nur in Home Assistant aus. Nichts darüber, wer wo ist, verlässt dein Haus.
 - **Hilf mit, NeonPlan besser zu machen (freiwillig, standardmäßig aus):** Unter **⚙ Einstellungen → 🛟 Hilf mit** kannst du anonyme Nutzungs- und Fehlerberichte einschalten. Wer sie noch nicht eingeschaltet hat, bekommt als Admin im Editor einmal einen Hinweis; **Ansehen** öffnet die Einstellung, **Nicht jetzt** blendet ihn auf diesem Gerät für immer aus. Dann geht höchstens einmal am Tag ein Bericht (und höchstens einmal pro Stunde ein Bündel Fehlermeldungen) an api.mastershort.de.
-  - **Gesendet wird:** eine zufällige Kennung (nicht die von Home Assistant, sie entsteht beim Einschalten), die Versionen von NeonPlan, Home Assistant und Python, die Sprache, die installierten Packs und Pro-Erweiterungen, Anzahlen aus dem Plan (Etagen, Räume, Möbel, verknüpfte Geräte, Kameras), Geräteart, Browser und System der Bildschirme mit Bildrate und Grafikklasse, wie oft welche Ansicht geöffnet wurde, und Fehlermeldungen von NeonPlan ohne Namen und Adressen.
+  - **Gesendet wird:** eine zufällige Kennung (nicht die von Home Assistant, sie entsteht beim Einschalten), die Versionen von NeonPlan, Home Assistant und Python, die Sprache, die installierten Packs und Pro-Erweiterungen (bei Modulen ihr Release und ob ihr Code freigegeben ist), Anzahlen aus dem Plan (Etagen, Räume, Möbel, verknüpfte Geräte, Kameras), Geräteart, Browser und System der Bildschirme mit Bildrate und Grafikklasse, wie oft welche Ansicht geöffnet wurde, und Fehlermeldungen von NeonPlan ohne Namen und Adressen.
   - **Nie gesendet werden:** Namen, Entitäten, Bereiche, die Form deines Grundrisses, IP-Adressen, die Kennung deiner Home-Assistant-Installation, Benutzernamen, dein Lizenzschlüssel – und nichts aus der Ortung.
   - **„Bericht ansehen“** zeigt genau den nächsten Bericht, bevor er gesendet wird. **„Daten löschen“** entfernt alles, was schon gesendet wurde. Ausschalten vergisst die Kennung.
 
@@ -1654,7 +1745,7 @@ Das normale Backup von Home Assistant sichert NeonPlan 3D ebenfalls vollständig
 
 ## 12. Häufige Fragen und Fehlerbehebung
 
-**Hilfe und Rückmeldung:** Einen Fehler meldest du am besten als [Issue auf GitHub](https://github.com/Mastershort/neonplan3d/issues/new/choose), eine Idee als [Diskussion](https://github.com/Mastershort/neonplan3d/discussions/categories/ideas). So geht nichts verloren, alle sehen den Stand, und du wirst in den Release-Notizen genannt, wenn es umgesetzt ist. Die beiden Knöpfe dafür stehen auch im Editor unten in der Seitenleiste und auf der Seite Erweiterungen.
+**Hilfe und Rückmeldung:** Einen Fehler meldest du am besten als [Issue auf GitHub](https://github.com/Mastershort/neonplan3d/issues/new/choose). Fragen und Ideen gehören in die [NeonPlan Community](https://community.neonplan.app). So geht nichts verloren, alle sehen den Stand, und du wirst in den Release-Notizen genannt, wenn es umgesetzt ist. Die beiden Knöpfe dafür stehen auch im Editor unten in der Seitenleiste und auf der Seite Erweiterungen.
 
 **Wie bekomme ich das neueste Update?**
 Einstellungen → System → Updates. Der Marketplace sucht nur alle paar Stunden nach neuen Versionen, deshalb fehlt ein frisches Update dort manchmal noch; dann etwas später noch einmal nachsehen. Mit HACS (Home Assistant vor 2026.11) geht es sofort: HACS → NeonPlan 3D → ⋮ → **Informationen aktualisieren** → **Herunterladen**. Danach Home Assistant neu starten und die Seite neu laden (Strg+F5, in der Companion-App: Einstellungen → Companion-App → Frontend-Cache zurücksetzen).
